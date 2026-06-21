@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 음악 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 음악 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>MusicAI</strong> (뮤직AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI 기반 음악 생성 및 편곡 자동화 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>즉시 음악 생성</strong>: 텍스트로 음악 제작</li>
+<li><strong>자동 편곡</strong>: AI 기반 편곡</li>
+<li><strong>저작권 걱정 없음</strong>: 100% 오리지널</li>
+<li><strong>저렴한 비용</strong>: 작곡가 비용의 1/10</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 텍스트 to 음악</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 멜로디 자동 편곡</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 보컬 생성</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 장르 변환</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>2.5 음악 마스터링</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>음악 생성</strong>: MusicLM, Jukebox</li>
+<li><strong>보컬 생성</strong>: VITS, Tacotron</li>
+<li><strong>편곡</strong>: Transformer, LSTM</li>
+<li><strong>마스터링</strong>: AI Mastering Engine</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + Web Audio API</li>
+<li><strong>오디오 처리</strong>: Librosa, PyDub</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + S3</li>
+</ul>
+<h3>오디오 포맷</h3>
+<ul>
+<li>입력: MIDI, WAV, MP3</li>
+<li>출력: WAV, MP3, FLAC</li>
+<li>샘플레이트: 44.1kHz, 48kHz</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>음악 생성 월 3곡 (30초)</td>
+</tr>
+<tr>
+<td>Basic</td>
+<td>₩19,900/월</td>
+<td>월 20곡, 3분, MP3</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩49,900/월</td>
+<td>무제한, 보컬, WAV</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td>₩99,000/월</td>
+<td>무제한, 마스터링, FLAC</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>맞춤 제작: 건당 ₩100,000</li>
+<li>API 제공: ₩500,000/월</li>
+<li>라이선스 판매: 곡당 ₩10,000</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Basic 500명, Pro 50명, 연 매출 ₩150M</li>
+<li>3년차: Basic 5,000명, Pro 500명, 연 매출 ₩1.5B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>유튜버</strong>: 브이로그 배경음악</li>
+<li><strong>광고 제작자</strong>: CF 음악</li>
+<li><strong>게임 개발자</strong>: 게임 BGM</li>
+<li><strong>영상 제작자</strong>: 영상 음악</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 음악 제작: ₩1조</li>
+<li>온라인 음악 제작: ₩100억</li>
+<li>AI 음악: ₩10억</li>
+<li>SOM: ₩1억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>AIVA</td>
+<td>클래식 강함</td>
+<td>대중음악 약함</td>
+<td>대중음악</td>
+</tr>
+<tr>
+<td>Amper</td>
+<td>간단함</td>
+<td>커스터마이징 약함</td>
+<td>세밀한 조정</td>
+</tr>
+<tr>
+<td>Soundraw</td>
+<td>UI 좋음</td>
+<td>품질 낮음</td>
+<td>고품질</td>
+</tr>
+<tr>
+<td><strong>MusicAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>한국어 + 품질</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>텍스트 to 음악</li>
+<li>기본 편곡</li>
+<li>MP3 다운로드</li>
+</ul>
+<h3>Phase 2 (3개월): 고도화</h3>
+<ul>
+<li>보컬 생성</li>
+<li>장르 변환</li>
+<li>WAV 지원</li>
+</ul>
+<h3>Phase 3 (3개월): 프로</h3>
+<ul>
+<li>마스터링</li>
+<li>API 제공</li>
+<li>협업 기능</li>
+</ul>
+<h2>8. 저작권 및 법적 이슈</h2>
+
+<h3>저작권</h3>
+<ul>
+<li>AI 생성 음악: 사용자 소유</li>
+<li>학습 데이터: 저작권 만료 또는 라이선스</li>
+<li>상업적 사용: 무제한 허용</li>
+</ul>
+<h3>라이선스</h3>
+<ul>
+<li>개인 사용: 무료</li>
+<li>상업적 사용: 플랜별 차등</li>
+<li>재판매: 금지</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 1개월 Pro 무료</li>
+<li><strong>유튜버 협업</strong>: 인플루언서 마케팅</li>
+<li><strong>SNS</strong>: 샘플 음악 공유</li>
+<li><strong>커뮤니티</strong>: 음악 제작 커뮤니티</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>API</strong>: 영상 편집 툴 연동</li>
+<li><strong>B2B</strong>: 광고 대행사 제휴</li>
+<li><strong>교육</strong>: 음악 제작 강의</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 생성 곡 수</li>
+<li>음악 품질 점수</li>
+<li>고객 만족도 (CSAT)</li>
+<li>재구매율</li>
+<li>API 호출 수</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>음악 품질</h3>
+<ul>
+<li>전문가 평가</li>
+<li>사용자 피드백</li>
+<li>지속적 모델 개선</li>
+</ul>
+<h3>저작권 보호</h3>
+<ul>
+<li>유사도 검사</li>
+<li>오리지널 보장</li>
+<li>법적 보호</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>품질 문제</strong>: 전문가 검증, 피드백 반영</li>
+<li><strong>생성 시간</strong>: 서버 증설, 최적화</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>저작권 분쟁</strong>: 학습 데이터 검증</li>
+<li><strong>음악 유사성</strong>: 유사도 검사 시스템</li>
+</ul>
+<h3>시장 리스크</h3>
+<ul>
+<li><strong>음악가 반발</strong>: 협업 모델 강조</li>
+<li><strong>품질 기대</strong>: 지속적 개선</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Basic 사용자 500명</li>
+<li>월간 생성 10,000곡</li>
+<li>음악 품질 4.0/5.0</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Basic 사용자 5,000명</li>
+<li>Pro 사용자 500명</li>
+<li>API 고객 50개사</li>
+<li>Series A 투자 유치 (₩3B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>MusicAI</strong>는 AI 기술로 음악 제작을 혁신하는 <strong>음악 생성 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>텍스트로 음악 생성</li>
+<li>자동 편곡 및 마스터링</li>
+<li>저작권 걱정 없음</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

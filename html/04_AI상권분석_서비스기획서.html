@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 상권분석 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 상권분석 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>BizMap AI</strong> (비즈맵 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+자영업자를 위한 AI 기반 상권분석 플랫폼 - 공공데이터와 RAG를 활용한 맞춤형 입지 분석 서비스</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>데이터 기반 의사결정</strong>: 공공데이터 + 빅데이터 분석</li>
+<li><strong>무료 광역 분석</strong>: 시/구 단위 무료 제공</li>
+<li><strong>유료 정밀 분석</strong>: 특정 주소 상세 분석</li>
+<li><strong>AI 컨설팅</strong>: 업종별 맞춤 조언</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 광역 상권분석 (무료)</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 정밀 주소 분석 (유료)</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 학습 데이터 소스</h3>
+<strong>공공데이터</strong>:
+<ul>
+<li>행정안전부 유동인구 데이터</li>
+<li>국토교통부 상가 정보</li>
+<li>통계청 소상공인 현황</li>
+<li>서울시 열린 데이터 광장</li>
+</ul>
+<strong>RAG 구축</strong>:
+<ul>
+<li>성공/실패 사례 DB</li>
+<li>업종별 노하우 문서</li>
+<li>전문가 인터뷰 자료</li>
+</ul>
+<h3>2.4 AI 컨설팅</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>가격</th>
+<th>내용</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>광역 분석</td>
+<td>무료</td>
+<td>시/구 단위 기본 정보</td>
+</tr>
+<tr>
+<td>정밀 분석</td>
+<td>₩49,000/건</td>
+<td>특정 주소 상세 리포트</td>
+</tr>
+<tr>
+<td>월간 구독</td>
+<td>₩99,000/월</td>
+<td>무제한 정밀 분석 + AI 컨설팅</td>
+</tr>
+<tr>
+<td>기업 플랜</td>
+<td>별도 협의</td>
+<td>프랜차이즈 본부, 부동산 컨설팅사</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: 월 500건 분석, 연 매출 ₩300M</li>
+<li>3년차: 월 5,000건 분석, 연 매출 ₩3B</li>
+</ul>
+<h2>4. 기술 아키텍처</h2>
+
+<h3>데이터 파이프라인</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + Redis</li>
+<li><strong>AI/ML</strong>: GPT-4, LangChain, Pinecone</li>
+<li><strong>프론트엔드</strong>: Next.js + Mapbox GL</li>
+<li><strong>지도</strong>: Kakao Map API / Naver Map API</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>예비 창업자</strong>: 입지 선정 단계</li>
+<li><strong>자영업자</strong>: 추가 매장 오픈</li>
+<li><strong>프랜차이즈 본부</strong>: 가맹점 입지 검증</li>
+<li><strong>부동산 컨설턴트</strong>: 고객 제안용</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>연간 신규 자영업자: 약 100만 명</li>
+<li>TAM: ₩5,000억</li>
+<li>SAM: ₩1,000억</li>
+<li>SOM: ₩100억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>상가정보나라</td>
+<td>공공 서비스</td>
+<td>분석 기능 약함</td>
+<td>AI 분석 부재</td>
+</tr>
+<tr>
+<td>젠틀맨즈맵</td>
+<td>시각화 우수</td>
+<td>유료 전용</td>
+<td>무료 옵션 없음</td>
+</tr>
+<tr>
+<td><strong>BizMap AI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>무료 광역 + AI 컨설팅</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (2개월): MVP</h3>
+<ul>
+<li>공공데이터 수집 파이프라인</li>
+<li>광역 분석 기능</li>
+<li>기본 웹 대시보드</li>
+</ul>
+<h3>Phase 2 (2개월): 정밀 분석</h3>
+<ul>
+<li>주소 기반 상세 분석</li>
+<li>지도 시각화</li>
+<li>결제 시스템</li>
+</ul>
+<h3>Phase 3 (2개월): AI 고도화</h3>
+<ul>
+<li>RAG 기반 컨설팅</li>
+<li>업종별 특화 분석</li>
+<li>모바일 앱</li>
+</ul>
+<h2>8. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>네이버 카페</strong>: 창업 관련 커뮤니티 홍보</li>
+<li><strong>유튜브</strong>: 창업 유튜버 협업</li>
+<li><strong>SEO</strong>: "상권분석", "카페 창업 입지" 키워드</li>
+<li><strong>무료 체험</strong>: 광역 분석 무료 제공으로 전환 유도</li>
+</ol>
+<h3>파트너십</h3>
+<ul>
+<li>프랜차이즈 본부 (B2B)</li>
+<li>소상공인진흥공단</li>
+<li>창업 교육 기관</li>
+</ul>
+<h2>9. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 분석 건수</li>
+<li>무료 → 유료 전환율 (목표 10%)</li>
+<li>고객 만족도 (NPS)</li>
+<li>재구매율</li>
+</ul>
+<h2>10. 리스크 및 대응</h2>
+
+<h3>데이터 리스크</h3>
+<ul>
+<li><strong>공공데이터 변경</strong>: 다중 소스 확보</li>
+<li><strong>데이터 정확도</strong>: 사용자 피드백 반영</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>경쟁 심화</strong>: 빠른 기능 개선, AI 차별화</li>
+<li><strong>시장 침체</strong>: 프랜차이즈 B2B 확대</li>
+</ul>
+<h2>11. 결론</h2>
+
+<p><strong>BizMap AI</strong>는 자영업자의 성공 확률을 높이는 <strong>AI 상권분석 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>공공데이터 + RAG 기반 분석</li>
+<li>무료 광역 분석으로 진입장벽 낮춤</li>
+<li>AI 컨설팅으로 실질적 조언 제공</li>
+</ol>
+<strong>빠른 수익화</strong>: 명확한 페인 포인트, 검증된 비즈니스 모델, 2개월 내 MVP 출시 가능합니다.</p>
+</div>
+</body>
+</html>

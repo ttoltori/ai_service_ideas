@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(업무) 메일 정리 AI 서비스 기획서 (MailMind AI)</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>(업무) 메일 정리 AI 서비스 기획서 (MailMind AI)</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>1.1 서비스명</h3>
+<strong>MailMind AI</strong> (메일마인드 AI)</p>
+
+<p><h3>1.2 한 줄 소개</h3>
+<blockquote>
+"팀원 각자의 메일박스를 AI 에이전트가 감시하고 RAG 보존 — 전체 내용을 취합하여 안건 흐름, 연표, 질의응답까지 지원하는 업무 메일 정리 플랫폼"
+</blockquote>
+<h3>1.3 서비스 목적</h3>
+MailMind AI는 팀원 개인의 메일 계정에 AI 에이전트를 연동하여 수신 메일을 자동 파싱·요약·보존하고, 팀 전체의 업무 흐름을 한눈에 정리하는 플랫폼이다. 개인 메일은 비공개 원칙으로 메타데이터만 취합하여 안건 타임라인, 거래처 히스토리, AI 질의응답을 제공한다.</p>
+
+<h3>1.4 타겟 사용자</h3>
+<ul>
+<li>프로젝트 팀/부서, 영업/CS팀, 법무/계약팀, 중소기업 임원, 프리랜서</li>
+</ul>
+<hr>
+<h2>2. 핵심 기능 및 사용 시나리오</h2>
+
+<h3>2.1 기능 A: AI 메일 에이전트 (개인 메일박스 감시)</h3>
+<ul>
+<li>다중 메일 연동: Gmail, Outlook/Exchange, Naver, Daum, IMAP</li>
+<li>실시간/배치 감시, 자동 파싱, 3줄 요약 + 액션 아이템 추출</li>
+<li>민감 정보 자동 마스킹, 사용자 제외 규칙 설정</li>
+</ul>
+<strong>출력 예시</strong>:
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 기능 B: 팀 대시보드 및 안건 취합</h3>
+<ul>
+<li>팀원별 메일 현황, 프로젝트별 타임라인, 거래처별 히스토리</li>
+<li>안건 진행 상태 자동 분류, 키워드 클라우드, 리스크 알림</li>
+</ul>
+<strong>출력 예시</strong>:
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 기능 C: AI 질의응답 (메일 기반 RAG)</h3>
+<ul>
+<li>자연어 검색, 요약 질의, 비교 질의, 담당자 추적, 감정 분석</li>
+</ul>
+<strong>입출력 예시</strong>:
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 기능 D: 메일박스 비공개 저장 및 보안</h3>
+<ul>
+<li>공개/비공개 설정, 민감 메일 자동 제외, 로컬 저장 옵션</li>
+<li>온프레미스 배포 지원, AES-256 암호화, 접근 권한 세분화, 감사 로그</li>
+</ul>
+<hr>
+<h2>3. UI/UX 목업 설명</h2>
+
+<h3>화면 1: 팀 대시보드</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>화면 2: 안건 타임라인</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h3>화면 3: AI 질의응답</h3>
+<<<CODE<em>BLOCK</em>5>>>
+
+<hr>
+<h2>4. 기술 아키텍처</h2>
+
+<h3>4.1 시스템 구성도</h3>
+<<<CODE<em>BLOCK</em>6>>>
+
+<p><h3>4.2 AI 모델 및 기술 스택</h3>
+<table>
+<thead><tr>
+<th>구분</th>
+<th>기술</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>메일 수집</td>
+<td>IMAP, Gmail API, Microsoft Graph API</td>
+</tr>
+<tr>
+<td>파싱</td>
+<td>mail-parser, PyMuPDF, python-docx</td>
+</tr>
+<tr>
+<td>요약/분석</td>
+<td>GPT-4, Claude 3.5 Sonnet</td>
+</tr>
+<tr>
+<td>NER</td>
+<td>spaCy, regex</td>
+</tr>
+<tr>
+<td>임베딩/RAG</td>
+<td>OpenAI Embedding, ChromaDB</td>
+</tr>
+<tr>
+<td>감정 분석</td>
+<td>KoBERT</td>
+</tr>
+<tr>
+<td>시각화</td>
+<td>D3.js, vis-timeline</td>
+</tr>
+<tr>
+<td>프론트</td>
+<td>React, TailwindCSS, Electron</td>
+</tr>
+<tr>
+<td>백엔드</td>
+<td>Python + FastAPI, Celery, Redis</td>
+</tr>
+<tr>
+<td>검색</td>
+<td>Elasticsearch</td>
+</tr>
+<tr>
+<td>보안</td>
+<td>AES-256, TLS 1.3, RBAC</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 메일 처리 파이프라인</h3>
+메일 수신 → 메타데이터 추출 → 본문 파싱 → 민감 정보 마스킹 → GPT-4 요약+액션+NER → 임베딩 저장 → ES 인덱싱 → 대시보드 업데이트 → 알림</p>
+
+<hr>
+<h2>5. 사업 모델</h2>
+
+<table>
+<thead><tr>
+<th>수익원</th>
+<th>설명</th>
+<th>단가</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>팀 플랜</td>
+<td>5인 이상, 무제한 메일, 대시보드, RAG 질의</td>
+<td>99,000원/월·팀</td>
+</tr>
+<tr>
+<td>기업 플랜</td>
+<td>SSO, 온프레미스, 관리자 대시보드, 감사 로그</td>
+<td>499,000원/월·팀</td>
+</tr>
+<tr>
+<td>개인 Pro</td>
+<td>1인, 3개 계정, 개인 RAG, 타임라인</td>
+<td>19,900원/월</td>
+</tr>
+<tr>
+<td>연간 구독</td>
+<td>월 구독 대비 20% 할인</td>
+<td>월요금 × 10</td>
+</tr>
+<tr>
+<td>초과 메일</td>
+<td>월 5,000건 초과 시</td>
+<td>10,000원/1,000건</td>
+</tr>
+<tr>
+<td>온프레미스</td>
+<td>기업 자체 서버 설치</td>
+<td>2,000만원~</td>
+</tr>
+</tbody>
+</table>
+<strong>무료 vs 유료</strong>
+<table>
+<thead><tr>
+<th>기능</th>
+<th>무료(14일)</th>
+<th>팀 플랜</th>
+<th>기업 플랜</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>메일 계정</td>
+<td>1개</td>
+<td>팀원당 3개</td>
+<td>무제한</td>
+</tr>
+<tr>
+<td>월 분석</td>
+<td>500건</td>
+<td>5,000건</td>
+<td>무제한</td>
+</tr>
+<tr>
+<td>팀 대시보드</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>RAG 질의</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>온프레미스</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>SSO</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. 타겟 시장</h2>
+
+<p><ul>
+<li><strong>TAM</strong>: 글로벌 이메일 관리 및 협업 SaaS — 약 200억달러</li>
+<li><strong>SAM</strong>: 국내 기업 메일 협업/아카이빙 시장 — 약 1,000억원</li>
+<li><strong>SOM</strong>: 1년차 — 8억원, 3년차 — 120억원</li>
+</ul>
+<strong>주요 타겟</strong>: 중견/중소기업(50~500인), 영업/CS팀, 법무/컴플라이언스팀, 프로젝트 기반 조직, 임원/경영진</p>
+
+<hr>
+<h2>7. 경쟁 분석</h2>
+
+<p><table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Gmail/Outlook</td>
+<td>보편성</td>
+<td>팀 취합, AI 분석 부재</td>
+<td>팀 대시보드, AI 질의</td>
+</tr>
+<tr>
+<td>Slack/Teams</td>
+<td>실시간 협업</td>
+<td>메일 아카이빙 부재</td>
+<td>메일 중심 RAG, 이력 관리</td>
+</tr>
+<tr>
+<td>Asana/Jira</td>
+<td>프로젝트 관리</td>
+<td>메일 자동 연동 부족</td>
+<td>메일→안건 자동 변환</td>
+</tr>
+<tr>
+<td>Knowck</td>
+<td>메일 요약</td>
+<td>팀 취합, RAG 질의 없음</td>
+<td>팀 대시보드, 질의응답</td>
+</tr>
+<tr>
+<td>Boomerang</td>
+<td>메일 예약</td>
+<td>팀 기능 없음</td>
+<td>팀 기반, 과거 메일 RAG</td>
+</tr>
+</tbody>
+</table>
+<strong>차별화 요소</strong>: 팀 메일 취합, AI 질의응답, 안건 자동 변환, 보안/프라이버시, 이력 관리</p>
+
+<hr>
+<h2>8. 로드맵</h2>
+
+<ul>
+<li><strong>MVP (1~3개월)</strong>: Gmail 연동, 개인 메일 요약, 기본 타임라인</li>
+<li><strong>성장 (4~6개월)</strong>: 팀 대시보드(5인), 다중 메일, RAG 질의, 안건 보드, 팀 플랜 출시</li>
+<li><strong>확장 (7~12개월)</strong>: 온프레미스, SSO/LDAP, 감사 로그, ERP/CRM 연동, API 오픈, 기업 커스텀 파인튜닝</li>
+</ul>
+<hr>
+<h2>9. 파트너십</h2>
+
+<table>
+<thead><tr>
+<th>파트너</th>
+<th>협력 내용</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Google Workspace</td>
+<td>Gmail API, Workspace 마켓플레이스</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>M365, Exchange Online, Graph API</td>
+</tr>
+<tr>
+<td>네이버/다음</td>
+<td>웹메일 연동, 기업 메일 제휴</td>
+</tr>
+<tr>
+<td>그룹웨어(더존, 하이웍스)</td>
+<td>메일 연동, 공동 판매</td>
+</tr>
+<tr>
+<td>보안 솔루션 업체</td>
+<td>온프레미스 패키지, 보안 인증</td>
+</tr>
+<tr>
+<td>법무법인</td>
+<td>계약 검토용 메일 관리 도구 연계</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>10. 마케팅 전략</h2>
+
+<ul>
+<li><strong>콘텐츠</strong>: "우리 팀 메일, 실은 이렇게 흐르고 있었다" 리포트형 블로그</li>
+<li><strong>오프라인</strong>: 중소기업 CEO 포럼, 영업 조직 세미나 참여</li>
+<li><strong>B2B</strong>: 영업 조직 100개사 무료 파일럿 → 전환 유도</li>
+<li><strong>SEO</strong>: "팀 메일 관리", "메일 아카이빙", "업무 메일 추적" 키워드</li>
+<li><strong>레퍼럴</strong>: 팀 초대 시 1개월 무료 연장</li>
+</ul>
+<hr>
+<h2>11. 핵심 성과 지표 (KPI)</h2>
+
+<table>
+<thead><tr>
+<th>지표</th>
+<th>1년차</th>
+<th>3년차</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>팀 계정</td>
+<td>500개</td>
+<td>8,000개</td>
+</tr>
+<tr>
+<td>연동 메일 계정</td>
+<td>5,000개</td>
+<td>80,000개</td>
+</tr>
+<tr>
+<td>월 분석 메일</td>
+<td>200만건</td>
+<td>3,000만건</td>
+</tr>
+<tr>
+<td>팀 플랜 매출</td>
+<td>5억원</td>
+<td>80억원</td>
+</tr>
+<tr>
+<td>기업 플랜 계정</td>
+<td>10개</td>
+<td>300개</td>
+</tr>
+<tr>
+<td>온프레미스 구축</td>
+<td>2건</td>
+<td>50건</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>12. 품질 보증 (QA)</h2>
+
+<ul>
+<li><strong>메일 파싱 정확도</strong>: 98%+</li>
+<li><strong>요약 품질</strong>: 전문가 평가 4.0/5.0+</li>
+<li><strong>NER 정확도</strong>: 회사명/날짜/금액 인식 95%+</li>
+<li><strong>보안</strong>: 감사 로그, 침투 테스트, 월별 보안 점검</li>
+<li><strong>가용성</strong>: 99.9% SLA</li>
+</ul>
+<hr>
+<h2>13. 리스크 및 대응</h2>
+
+<table>
+<thead><tr>
+<th>리스크</th>
+<th>대응</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>메일 API 변경/차단</td>
+<td>IMAP 폴백, 다중 프로토콜, 고객사 협의</td>
+</tr>
+<tr>
+<td>개인정보/보안 논란</td>
+<td>최소 수집, 마스킹, 로컬 저장, 온프레미스</td>
+</tr>
+<tr>
+<td>경쟁(그룹웨어 업체)</td>
+<td>메일 특화, AI 질의, 중소기업 가격</td>
+</tr>
+<tr>
+<td>팀원 동의 어려움</td>
+<td>개인 메일은 비공개, 프로젝트 메일만 취합</td>
+</tr>
+<tr>
+<td>LLM API 비용</td>
+<td>캐싱, 배치 처리, 경량 모델 활용</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>14. 성공 시나리오</h2>
+
+<ul>
+<li><strong>6개월</strong>: 중소기업 100개사 파일럿, 팀 계정 300개, 연동 메일 3,000개</li>
+<li><strong>2년</strong>: 국내 메일 협업 SaaS 시장 점유율 15%, 월 recurring 5억원, 기업 플랜 50개</li>
+<li><strong>5년</strong>: 연 매출 250억원, 아시아 중소기업 메일 관리 표준 도구, 온프레미스 100건+</li>
+</ul>
+<hr>
+<h2>15. 결론</h2>
+
+<p>MailMind AI는 흩어져 있는 팀원들의 메일을 AI가 자동으로 정리하고 취합하여, 프로젝트 흐름과 거래처 이력을 한눈에 파악할 수 있게 하는 업무 메일 정리 플랫폼이다. 개인정보 보호를 최우선으로 하되, 업무 메일의 투명한 추적과 AI 질의응답을 통해 조직의 생산성과 인수인계 효율을 획기적으로 향상시킨다. 메일은 여전히 업무의 중심인 시대에, MailMind AI는 "팀의 메일 기억력"이 되어 모든 업무 흐름을 놓치지 않게 할 것이다.</p>
+</div>
+</body>
+</html>

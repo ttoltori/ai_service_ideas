@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 크롤링 에이전트 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 크롤링 에이전트 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>CrawlAgent AI</strong> (크롤에이전트 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+사용자가 지정한 주제에 대해 관련 사이트와 유튜브 채널을 자동으로 크롤링하고, 콘텐츠를 요약하여 보고서로 작성한 후 매일 반복 수행하여 웹사이트에 자동 게시하는 AI 자동화 에이전트</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>주제 기반 자동 크롤링</strong>: 지정한 주제에 대해 AI가 관련 사이트를 자동으로 탐색하고 수집</li>
+<li><strong>유튜브 스크립트 캡처</strong>: 유튜브 채널을 크롤링하여 영상 스크립트를 자동 추출하고 요약</li>
+<li><strong>보고서 자동 작성</strong>: 크롤링 과정과 결과를 AI가 체계적인 보고서로 자동 작성</li>
+<li><strong>매일 반복 자동화</strong>: 설정된 작업을 매일 반복 수행하고 웹사이트에 자동 게시</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 주제 기반 자동 크롤링 + 보고서 작성</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 유튜브 스크립트 캡처 + 요약 보관</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 매일 반복 자동화 + 웹사이트 자동 게시</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>크롤링</strong>: Scrapy, Playwright, Selenium</li>
+<li><strong>유튜브</strong>: yt-dlp, YouTube Transcript API</li>
+<li><strong>요약</strong>: GPT-4, KoBART</li>
+<li><strong>보고서</strong>: Few-shot Prompting</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI, Celery</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, MongoDB, Redis</li>
+<li><strong>스케줄러</strong>: Celery Beat, Airflow</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>1개 미션, 주 3회</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩19,900/월</td>
+<td>5개 미션, 매일, 보고서</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>₩99,900/월</td>
+<td>무제한, API, 커스텀</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Pro 1,000명, 연 ₩239M</li>
+<li>3년차: Enterprise 100개사, 연 ₩1.2B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>콘텐츠 크리에이터</li>
+<li>마케터</li>
+<li>리서처</li>
+<li>미디어 기업</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>콘텐츠 자동화: ₩1,000억</li>
+<li>모니터링: ₩2,000억</li>
+<li>AI 에이전트: ₩3,000억</li>
+<li>SOM: ₩200억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Zapier</td>
+<td>연동</td>
+<td>AI 부족</td>
+<td>AI 보고서</td>
+</tr>
+<tr>
+<td>Feedly</td>
+<td>RSS</td>
+<td>자동화 없음</td>
+<td>자동 게시</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>범용</td>
+<td>스케줄 없음</td>
+<td>매일 반복</td>
+</tr>
+<tr>
+<td><strong>CrawlAgent</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>크롤링+요약+게시</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>웹사이트 크롤링</li>
+<li>유튜브 스크립트</li>
+<li>기본 요약</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>보고서 생성</li>
+<li>스케줄링</li>
+<li>웹사이트 게시</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>API 제공</li>
+<li>팀 기능</li>
+<li>고급 분석</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>플랫폼</h3>
+<ul>
+<li>WordPress</li>
+<li>Notion</li>
+<li>GitHub</li>
+</ul>
+<h3>데이터</h3>
+<ul>
+<li>뉴스 API</li>
+<li>유튜브 API</li>
+<li>RSS 피드</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>콘텐츠 크리에이터 커뮤니티</li>
+<li>마케팅 포럼</li>
+<li>리서처 네트워크</li>
+<li>미디어 기업</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"매일 자동으로</li>
+</ul>   보고서가 나온다" 홍보
+<ul>
+<li>무료 미션 체험</li>
+<li>성공 사례 배포</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>크롤링 페이지 수</li>
+<li>생성 보고서 수</li>
+<li>게시 콘텐츠 수</li>
+<li>Pro 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>정보 수집: 95%+</li>
+<li>요약 품질: 88%+</li>
+<li>보고서 적절성: 90%+</li>
+<li>게시 성공률: 98%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>크롤링 차단</strong>: 로테이션</li>
+<li><strong>정보 오류</strong>: 출처 표기</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>저작권</strong>: 공개 정보 활용</li>
+<li><strong>경쟁</strong>: 자동화 차별화</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 1,000명</li>
+<li>10만페이지 크롤링</li>
+<li>5,000개 보고서 생성</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Enterprise 100개사</li>
+<li>100만페이지 크롤링</li>
+<li>연 매출 ₩1.2B</li>
+<li>Series A 투자 (₩3B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>CrawlAgent AI</strong>는 사용자가 지정한 주제에 대해 관련 사이트와 유튜브 채널을 자동으로 크롤링하고, 콘텐츠를 요약하여 보고서로 작성한 후 매일 반복 수행하여 웹사이트에 자동 게시하는 <strong>AI 자동화 에이전트</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>지정한 주제에 대해 AI가 관련 사이트를 자동으로 탐색하고 수집</li>
+<li>유튜브 채널을 크롤링하여 영상 스크립트를 자동 추출하고 요약</li>
+<li>크롤링 과정과 결과를 AI가 체계적인 보고서로 자동 작성</li>
+<li>설정된 작업을 매일 반복 수행하고 웹사이트에 자동 게시</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 매일 아침 보고서가 자동으로 나오는 AI 에이전트입니다.</p>
+</div>
+</body>
+</html>

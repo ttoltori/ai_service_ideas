@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 농업 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 농업 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>FarmAI</strong> (팜AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI 기반 스마트팜 관리 및 작물 최적화 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>작물 진단</strong>: AI 병해충 조기 발견</li>
+<li><strong>생육 최적화</strong>: 환경 자동 제어</li>
+<li><strong>수확량 예측</strong>: 생산량 정확 예측</li>
+<li><strong>비용 절감</strong>: 자원 사용 30% 감축</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 병해충 진단</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 생육 환경 최적화</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 수확량 예측</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 영농 일지 자동화</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>2.5 시장 가격 예측</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>이미지 인식</strong>: CNN, ResNet</li>
+<li><strong>병해충 진단</strong>: Transfer Learning</li>
+<li><strong>수확량 예측</strong>: Regression, XGBoost</li>
+<li><strong>가격 예측</strong>: Time Series, LSTM</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>IoT</strong>: MQTT, LoRaWAN</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + InfluxDB</li>
+</ul>
+<h3>하드웨어</h3>
+<ul>
+<li>환경 센서 (온습도, CO2, 조도)</li>
+<li>카메라 (병해충 모니터링)</li>
+<li>제어기 (환기, 난방, 관수)</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>₩99,000/월</td>
+<td>병해충 진단, 환경 모니터링</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩299,000/월</td>
+<td>자동 제어, 수확량 예측</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>₩999,000/월</td>
+<td>전체 기능, 컨설팅</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>하드웨어: 센서, 제어기 판매</li>
+<li>컨설팅: 스마트팜 구축</li>
+<li>데이터: 농업 빅데이터 판매</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Pro 100개, 연 매출 ₩360M</li>
+<li>3년차: Pro 1,000개, Enterprise 100개, 연 매출 ₩4.8B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>스마트팜</strong>: 시설 재배 농가</li>
+<li><strong>일반 농가</strong>: 노지 재배</li>
+<li><strong>농업법인</strong>: 대규모 농장</li>
+<li><strong>정부</strong>: 농업 정책</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 농업 시장: ₩50조</li>
+<li>스마트팜: ₩5조</li>
+<li>AI 농업: ₩500억</li>
+<li>SOM: ₩50억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>팜모닝</td>
+<td>커뮤니티</td>
+<td>AI 약함</td>
+<td>AI 진단</td>
+</tr>
+<tr>
+<td>그린랩스</td>
+<td>데이터</td>
+<td>제어 없음</td>
+<td>자동 제어</td>
+</tr>
+<tr>
+<td>해외 솔루션</td>
+<td>기술</td>
+<td>비쌈</td>
+<td>합리적 가격</td>
+</tr>
+<tr>
+<td><strong>FarmAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI + 통합</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>병해충 진단</li>
+<li>환경 모니터링</li>
+<li>기본 웹</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>자동 제어</li>
+<li>수확량 예측</li>
+<li>모바일 앱</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>가격 예측</li>
+<li>영농 일지</li>
+<li>IoT 통합</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>정부/기관</h3>
+<ul>
+<li>농촌진흥청</li>
+<li>농협</li>
+<li>지자체</li>
+</ul>
+<h3>하드웨어</h3>
+<ul>
+<li>센서 제조사</li>
+<li>제어기 업체</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 3개월 Basic 무료</li>
+<li><strong>정부 지원</strong>: 스마트팜 보조금</li>
+<li><strong>시범 사업</strong>: 농협 제휴</li>
+<li><strong>교육</strong>: 농업인 교육</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>레퍼런스</strong>: 성공 사례</li>
+<li><strong>커뮤니티</strong>: 농업인 네트워크</li>
+<li><strong>박람회</strong>: 농업 박람회</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>진단 정확도 (%)</li>
+<li>수확량 증가율 (%)</li>
+<li>비용 절감액 (₩)</li>
+<li>고객 만족도 (CSAT)</li>
+<li>재계약률</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>정확도</h3>
+<ul>
+<li>병해충 진단: 95%</li>
+<li>수확량 예측: ±10%</li>
+<li>가격 예측: ±15%</li>
+</ul>
+<h3>검증</h3>
+<ul>
+<li>농업 전문가 검증</li>
+<li>실증 테스트</li>
+<li>지속적 학습</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>진단 오류</strong>: 전문가 검증</li>
+<li><strong>센서 고장</strong>: 이중화</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>시장 진입</strong>: 정부 지원</li>
+<li><strong>경쟁</strong>: 기술 차별화</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>책임</strong>: 면책 조항</li>
+<li><strong>데이터</strong>: 암호화</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 고객 100개</li>
+<li>병해충 진단 10,000건/월</li>
+<li>수확량 증가 평균 15%</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Pro 고객 1,000개</li>
+<li>Enterprise 고객 100개</li>
+<li>정부 사업 수주</li>
+<li>Series A 투자 유치 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>FarmAI</strong>는 AI 기술로 농업을 혁신하는 <strong>스마트팜 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>AI 병해충 진단</li>
+<li>생육 환경 최적화</li>
+<li>수확량 예측</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

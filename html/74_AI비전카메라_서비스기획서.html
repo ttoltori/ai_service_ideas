@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 비전 카메라 (구글렌즈 Like) - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 비전 카메라 (구글렌즈 Like) - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>VisionCam AI</strong> (비전캠 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+메타 레이밴의 AI 카메라 기능을 모바일과 웹캠/IP 카메라/CCTV로 구현하여, 실시간 물체 인식, 상성 분석, 화재방지, 두부 검품, 병충해 분석까지 지원하는 AI 비전 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>메타 레이밴 대체</strong>: 고가의 스마트 글래스 없이 모바일로 동일 기능</li>
+<li><strong>다중 카메라 지원</strong>: 웹캠, IP 카메라, CCTV와 연동</li>
+<li><strong>산업별 AI 분석</strong>: 화재방지, 두부 검품, 병충해 분석 등 특화</li>
+<li><strong>상성 분석</strong>: 사람 간 또는 물체 간 상호작용 AI 분석</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 카메라 실시간 인식</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 상성 분석</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 화재방지 + 산업 안전</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>물체 인식</strong>: YOLOv8, EfficientNet</li>
+<li><strong>얼굴/상성</strong>: DeepFace, OpenPose</li>
+<li><strong>질병 분석</strong>: Plant Disease Classification</li>
+<li><strong>화재 감지</strong>: Anomaly Detection, Thermal Analysis</li>
+<li><strong>산업 검품</strong>: Computer Vision, Defect Detection</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>모바일</strong>: Flutter (iOS/Android)</li>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>엣지</strong>: NVIDIA Jetson, ONNX Runtime</li>
+<li><strong>카메라</strong>: WebRTC, RTSP</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>기본 인식, 일일 50회</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩19,900/월</td>
+<td>무제한, 상세 분석</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>₩199,000/월</td>
+<td>산업 특화, API, 다중 카메라</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Pro 3,000명, 연 ₩715M</li>
+<li>3년차: Enterprise 200개사, 연 ₩3B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>일반 사용자 (식물/물체 인식)</li>
+<li>농업인 (병충해 분석)</li>
+<li>제조업체 (검품/안전)</li>
+<li>보안/소방 (화재방지)</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>AI 비전: ₩2조</li>
+<li>스마트 팩토리: ₩5조</li>
+<li>스마트 농업: ₩1조</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Google Lens</td>
+<td>브랜드</td>
+<td>산업 특화 없음</td>
+<td>산업 AI</td>
+</tr>
+<tr>
+<td>메타 레이밴</td>
+<td>하드웨어</td>
+<td>고가</td>
+<td>모바일 대체</td>
+</tr>
+<tr>
+<td>산업용 검사</td>
+<td>전문</td>
+<td>고가, 복잡</td>
+<td>간편 UI</td>
+</tr>
+<tr>
+<td><strong>VisionCam</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>통합+산업+상성</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>모바일 기본 인식</li>
+<li>웹캠 연동</li>
+<li>상성 분석 (기본)</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>IP 카메라/CCTV 연동</li>
+<li>화재방지 AI</li>
+<li>병충해 분석</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>두부 검품 시스템</li>
+<li>산업 API</li>
+<li>엣지 디바이스</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>하드웨어</h3>
+<ul>
+<li>IP 카메라 제조사</li>
+<li>NVIDIA (Jetson)</li>
+<li>CCTV 설치 업체</li>
+</ul>
+<h3>산업</h3>
+<ul>
+<li>농업 협회</li>
+<li>제조업체</li>
+<li>소방/안전 업체</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>식물 앱 사용자</li>
+<li>농업 커뮤니티</li>
+<li>스마트 팩토리 박람회</li>
+<li>소방 안전 박람회</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"휴대폰으로 보는 AI의 눈" 홍보</li>
+<li>산업별 성공 사례 바이럴</li>
+<li>무료 체험 캠페인</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>일일 인식 건수</li>
+<li>상세 분석 사용률</li>
+<li>산업 고객 전환율</li>
+<li>API 연동 수</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>물체 인식: 95%+</li>
+<li>병충해: 90%+</li>
+<li>화재 감지: 99%+</li>
+<li>검품 정확도: 98%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>조명 환경</strong>: 다양한 조건 학습</li>
+<li><strong>카메라 호환성</strong>: 표준 프로토콜</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>메타 경쟁</strong>: 가격 및 산업 특화</li>
+<li><strong>정확성 이슈</strong>: 지속적 모델 업데이트</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 3,000명</li>
+<li>5개 산업 특화 모델</li>
+<li>50개 기업 화재방지 시스템</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Enterprise 200개사</li>
+<li>10개 산업 커버</li>
+<li>연 매출 ₩3B</li>
+<li>Series B 투자 (₩10B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>VisionCam AI</strong>는 메타 레이밴의 AI 카메라 기능을 모바일과 웹캠/IP 카메라/CCTV로 구현하여, 실시간 물체 인식, 상성 분석, 화재방지, 두부 검품, 병충해 분석까지 지원하는 <strong>AI 비전 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>모바일로 메타 레이밴급 AI 카메라 경험</li>
+<li>웹캠/IP 카메라/CCTV 통합 연동</li>
+<li>화재방지/검품/병충해 등 산업별 특화 AI</li>
+<li>사람/물체 간 AI 상성 분석</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, AI 비전의 대중화와 산업 적용의 명확한 니즈를 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

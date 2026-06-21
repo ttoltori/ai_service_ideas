@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 교육 플랫폼 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 교육 플랫폼 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>LearnAI</strong> (런AI)</p>
+
+<p><h3>한 줄 소개</h3>
+개인 맞춤형 AI 튜터가 제공하는 적응형 온라인 학습 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>개인화 학습</strong>: 학습자 수준과 속도에 맞춘 커리큘럼</li>
+<li><strong>24시간 AI 튜터</strong>: 언제든 질문하고 즉시 답변</li>
+<li><strong>약점 분석</strong>: 취약 부분 자동 파악 및 집중 학습</li>
+<li><strong>게임화</strong>: 재미있는 학습 경험</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 적응형 학습 경로</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 AI 튜터 대화형 학습</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 약점 분석 및 추천</h3>
+<strong>학습 데이터 분석</strong>:
+<ul>
+<li>문제 풀이 정확도</li>
+<li>소요 시간</li>
+<li>반복 실수 패턴</li>
+<li>집중도 (이탈률)</li>
+</ul>
+<strong>자동 추천</strong>:
+<ul>
+<li>"2차 방정식 풀이가 약해요. 5개 문제 더 풀어보세요"</li>
+<li>"영어 과거시제 정확도 70%. 복습 영상 추천"</li>
+</ul>
+<h3>2.4 실시간 피드백</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.5 게임화 요소</h3>
+<ul>
+<li><strong>경험치 (XP)</strong>: 문제 풀 때마다 획득</li>
+<li><strong>레벨업</strong>: 일정 XP 달성 시</li>
+<li><strong>배지</strong>: 연속 학습, 완벽 점수 등</li>
+<li><strong>리더보드</strong>: 친구와 경쟁</li>
+<li><strong>스트릭</strong>: 연속 학습 일수</li>
+</ul>
+<h3>2.6 학부모 대시보드</h3>
+<ul>
+<li>자녀 학습 시간</li>
+<li>진도율</li>
+<li>강점/약점 분석</li>
+<li>추천 학습 계획</li>
+<li>주간 리포트</li>
+</ul>
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>추천 엔진</strong>: 협업 필터링 + 콘텐츠 기반</li>
+<li><strong>대화 튜터</strong>: GPT-4 + 교육 특화 파인튜닝</li>
+<li><strong>약점 분석</strong>: 머신러닝 분류 모델</li>
+<li><strong>난이도 조정</strong>: 강화학습 (RL)</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + Django</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>모바일</strong>: React Native</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + MongoDB</li>
+<li><strong>캐싱</strong>: Redis</li>
+</ul>
+<h3>학습 분석</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>제한된 콘텐츠, 광고 포함</td>
+</tr>
+<tr>
+<td>Basic</td>
+<td>₩14,900/월</td>
+<td>1과목, AI 튜터 제한</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩29,900/월</td>
+<td>전과목, 무제한 AI 튜터</td>
+</tr>
+<tr>
+<td>Family</td>
+<td>₩49,900/월</td>
+<td>3명, 학부모 대시보드</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li><strong>B2B (학교)</strong>: 학급 단위 라이선스</li>
+<li><strong>기업 교육</strong>: 직원 재교육 프로그램</li>
+<li><strong>콘텐츠 판매</strong>: 프리미엄 강의</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Premium 1,000명, 연 매출 ₩360M</li>
+<li>3년차: Premium 20,000명, B2B 50곳, 연 매출 ₩7.2B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 사용자</h3>
+<ol>
+<li><strong>초중고생</strong>: 주요 타겟</li>
+<li><strong>수험생</strong>: 수능, 공무원 시험</li>
+<li><strong>성인</strong>: 직무 교육, 자격증</li>
+<li><strong>학부모</strong>: 자녀 학습 관리</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 사교육 시장: ₩25조</li>
+<li>온라인 교육: ₩5조</li>
+<li>AI 교육: ₩1조</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>메가스터디</td>
+<td>유명 강사</td>
+<td>AI 기능 약함</td>
+<td>개인화 부족</td>
+</tr>
+<tr>
+<td>뤼이드 (산타토익)</td>
+<td>AI 학습</td>
+<td>토익만</td>
+<td>전과목 확장</td>
+</tr>
+<tr>
+<td>Khan Academy</td>
+<td>무료, 글로벌</td>
+<td>한국 교육과정 X</td>
+<td>현지화 부족</td>
+</tr>
+<tr>
+<td><strong>LearnAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>적응형 + AI 튜터</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>수학 1과목</li>
+<li>기본 문제 풀이</li>
+<li>간단한 AI 튜터</li>
+<li>진단 평가</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>영어, 과학 추가</li>
+<li>적응형 학습 경로</li>
+<li>게임화 요소</li>
+<li>학부모 대시보드</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>전과목 지원</li>
+<li>고급 AI 튜터 (음성)</li>
+<li>B2B 기능</li>
+<li>모바일 앱</li>
+</ul>
+<h2>8. 콘텐츠 전략</h2>
+
+<h3>콘텐츠 제작</h3>
+<ul>
+<li><strong>자체 제작</strong>: 핵심 과목</li>
+<li><strong>파트너십</strong>: 유명 강사 협업</li>
+<li><strong>크라우드소싱</strong>: 교사 커뮤니티</li>
+</ul>
+<h3>품질 관리</h3>
+<ul>
+<li>교육 전문가 검수</li>
+<li>학습자 피드백 반영</li>
+<li>정기 업데이트</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 1개월 Premium 무료</li>
+<li><strong>학교 파일럿</strong>: 10개 학교 무료 제공</li>
+<li><strong>유튜브</strong>: 학습 팁 콘텐츠</li>
+<li><strong>학부모 커뮤니티</strong>: 맘카페 마케팅</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>입소문</strong>: 추천 프로그램 (1개월 무료)</li>
+<li><strong>인플루언서</strong>: 교육 유튜버 협업</li>
+<li><strong>B2B</strong>: 학교 영업</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>일간 활성 사용자 (DAU)</li>
+<li>학습 완료율</li>
+<li>평균 학습 시간</li>
+<li>Free to Premium 전환율 (목표 10%)</li>
+<li>학습 성과 향상도</li>
+</ul>
+<h2>11. 교육 효과 검증</h2>
+
+<h3>성과 측정</h3>
+<ul>
+<li>사전/사후 평가 비교</li>
+<li>학교 성적 향상도</li>
+<li>학습 만족도</li>
+<li>학부모 만족도</li>
+</ul>
+<h3>케이스 스터디</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h2>12. 리스크 및 대응</h2>
+
+<h3>교육적 리스크</h3>
+<ul>
+<li><strong>AI 오답</strong>: 전문가 검수, 피드백 시스템</li>
+<li><strong>학습 효과</strong>: 지속적 개선, 데이터 분석</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>개인정보보호</strong>: 미성년자 데이터 보호</li>
+<li><strong>저작권</strong>: 콘텐츠 라이선스 확보</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>대기업 경쟁</strong>: 틈새 시장 특화</li>
+<li><strong>콘텐츠 품질</strong>: 전문가 협업</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Premium 사용자 1,000명</li>
+<li>학교 파트너 10곳</li>
+<li>월간 학습 시간 50,000시간</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Premium 사용자 20,000명</li>
+<li>학교 파트너 100곳</li>
+<li>전과목 커버</li>
+<li>Series A 투자 유치 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>LearnAI</strong>는 AI 기술로 개인 맞춤형 학습을 제공하는 <strong>적응형 교육 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>적응형 학습 경로</li>
+<li>24시간 AI 튜터</li>
+<li>약점 분석 및 추천</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 교육 효과로 빠른 성장 가능합니다.</p>
+</div>
+</body>
+</html>

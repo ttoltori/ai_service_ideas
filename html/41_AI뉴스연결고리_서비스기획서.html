@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 뉴스 연결고리 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 뉴스 연결고리 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>NewsLink</strong> (뉴스링크)</p>
+
+<p><h3>한 줄 소개</h3>
+AI가 뉴스를 개인의 삶과 연결해 주는 맥락형 뉴스 큐레이션 서비스</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>상관성 발견</strong>: "나와 무슨 상관?" → AI가 답한다</li>
+<li><strong>맥락 설명</strong>: 한 문장으로 내 삶과의 연결고리 제시</li>
+<li><strong>개인 맞춤</strong>: 내 관심사/상황에 맞는 뉴스 해설</li>
+<li><strong>시간 절약</strong>: 핵심만 요약된 효율적 뉴스 소비</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 나와의 연결 분석</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 개인 맞춤 연결</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 연결 해설 생성</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 뉴스 알림 설정</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>연결 분석</strong>: GPT-4, Claude (Chain-of-Thought)</li>
+<li><strong>개인화</strong>: RAG (사용자 프로필 DB)</li>
+<li><strong>뉴스 수집</strong>: RSS 크롤링, 뉴스 API</li>
+<li><strong>요약</strong>: KoBERT, KoBART</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React Native, React</li>
+<li><strong>DB</strong>: PostgreSQL, Redis, MongoDB</li>
+<li><strong>푸시</strong>: Firebase Cloud Messaging</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>일일 3건 연결</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩9,900/월</td>
+<td>무제한, 심층 분석</td>
+</tr>
+<tr>
+<td>Family</td>
+<td>₩14,900/월</td>
+<td>가족 4인, 공유</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>금융사 제휴 (대출 리파이낸싱)</li>
+<li>쇼핑 연계 (관심 상품 알림)</li>
+<li>지자체 정책 알림 수수료</li>
+</ul>
+<h3>수익 예측</h3>
+<ul>
+<li>1년차: Pro 10,000명, 연 ₩1.1B</li>
+<li>3년차: Family 15,000명, 연 ₩2.6B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>바쁜 직장인 (30-40대)</li>
+<li>자산 관리 관심층</li>
+<li>육아 가정</li>
+<li>정보 과부하 세대</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>뉴스 미디어: ₩4조</li>
+<li>개인화 큐레이션: ₩1조</li>
+<li>AI 뉴스: ₩500억</li>
+<li>SOM: ₩100억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>네이버 뉴스</td>
+<td>실시간</td>
+<td>범용적</td>
+<td>개인 연결</td>
+</tr>
+<tr>
+<td>뉴스펌프</td>
+<td>큐레이션</td>
+<td>맥락 부족</td>
+<td>"나와의 상관"</td>
+</tr>
+<tr>
+<td>Google News</td>
+<td>AI</td>
+<td>국내 맥락 부족</td>
+<td>국내 맞춤</td>
+</tr>
+<tr>
+<td><strong>NewsLink</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>개인 삶 연결</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (2개월): MVP</h3>
+<ul>
+<li>뉴스 수집 + 요약</li>
+<li>기본 연결 해설</li>
+<li>알림 기능</li>
+</ul>
+<h3>Phase 2 (2개월): 확장</h3>
+<ul>
+<li>사용자 프로필 연동</li>
+<li>금융/부동산 심층 분석</li>
+<li>가족 기능</li>
+</ul>
+<h3>Phase 3 (2개월): 고도화</h3>
+<ul>
+<li>예측 알림 (미리 알림)</li>
+<li>커뮤니티</li>
+<li>B2B (기업 사내 뉴스)</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>미디어</h3>
+<ul>
+<li>언론사 (뉴스 API)</li>
+<li>포털사</li>
+<li>팟캐스트</li>
+</ul>
+<h3>금융</h3>
+<ul>
+<li>은행 (대출 알림)</li>
+<li>증권사</li>
+<li>보험사</li>
+</ul>
+<h3>공공</h3>
+<ul>
+<li>지자체</li>
+<li>정부24</li>
+<li>행안부</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>무료 알림으로 가치 체험</li>
+<li>직장인 커뮤니티</li>
+<li>금융 블로그 제휴</li>
+<li>출퇴근 시간 타겟 광고</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>성공 사례 공유 ("이 알림 덕에 ₩100만원 절약")</li>
+<li>추천 프로그램</li>
+<li>기업 복지 연계</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>연결 해설 정확도 (사용자 평가)</li>
+<li>알림 클릭률</li>
+<li>일일 활성 사용자 (DAU)</li>
+<li>유료 전환률</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>연결 관련성: 85%+</li>
+<li>사실 확인: 뉴스 원문 기반</li>
+<li>오류 보고: 24시간 내 수정</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>할루시네이션</strong>: 원문 링크 필수 첨부</li>
+<li><strong>개인정보</strong>: 최소 수집, 암호화</li>
+</ul>
+<h3>법적</h3>
+<ul>
+<li><strong>뉴스 저작권</strong>: API 사용/링크 제공</li>
+<li><strong>금융 정보</strong>: 참고용 명시</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 10,000명</li>
+<li>일일 분석 뉴스 10만 건</li>
+<li>언론사 제휴 5개</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Family 15,000명</li>
+<li>국내 대표 AI 뉴스 플랫폼</li>
+<li>기업 고객 50개</li>
+<li>Series A 투자 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>NewsLink</strong>는 "나와 무슨 상관?"을 답하는 <strong>개인 맞춤 뉴스 연결 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>뉴스와 개인 삶의 연결고리 발견</li>
+<li>한 문장 맥락 해설</li>
+<li>개인 자산/지역/관심사 기반 맞춤 알림</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 2개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

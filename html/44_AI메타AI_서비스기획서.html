@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 메타 AI (모델 평의회) - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 메타 AI (모델 평의회) - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>Model Council</strong> (모델 카운슬)</p>
+
+<p><h3>한 줄 소개</h3>
+여러 AI 모델의 집단지성을 활용한 의사결정 및 평가 플랫폼 - 모델 평의회</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>집단지성</strong>: 단일 모델이 아닌 여러 모델의 통합된 판단</li>
+<li><strong>역할 분담</strong>: 위원, 위원장, 의사결정 방식 사용자 설정</li>
+<li><strong>다각적 검토</strong>: 같은 문제를 다양한 관점에서 분석</li>
+<li><strong>품질 향상</strong>: 할루시네이션 감소, 신뢰도 제고</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 모델 평의회 구성</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 다중 모델 토론</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 맞춤 평가 템플릿</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 결과 통합 및 신뢰도 분석</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>모델 허브</strong>: HuggingFace Transformers</li>
+<li><strong>오케스트레이션</strong>: LangChain Multi-Agent</li>
+<li><strong>결과 통합</strong>: Weighted Voting, Debate Tree</li>
+<li><strong>클러스터링</strong>: 유사 의견 그룹화 (K-means, HDBSCAN)</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>모델 실행</strong>: vLLM, TGI (추론 최적화)</li>
+<li><strong>DB</strong>: PostgreSQL, Redis</li>
+</ul>
+<h3>연동 모델</h3>
+<ul>
+<li>OpenAI GPT-4/Claude (API)</li>
+<li>오픈소스: Llama 3, Mistral, Qwen, DeepSeek</li>
+<li>LoRA 어댑터: 전문 분야 파인튜닝</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>3모델, 5회/월</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩49,900/월</td>
+<td>8모델, 무제한</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>₩299,000/월</td>
+<td>API, 커스텀 모델</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예측</h3>
+<ul>
+<li>1년차: Pro 3,000명, 연 ₩1.8B</li>
+<li>3년차: Enterprise 200개, 연 ₩4.5B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>연구자/대학원생 (논문 평가)</li>
+<li>투자자/VC (투자 결정)</li>
+<li>기업 기획/설계팀</li>
+<li>교육기관 (과제 평가)</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>AI 평가/검증: ₩1조</li>
+<li>집단지성 플랫폼: ₩500억</li>
+<li>의사결정 지원: ₩2조</li>
+<li>SOM: ₩100억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>성능</td>
+<td>단일 모델</td>
+<td>다중 모델</td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td>검색</td>
+<td>평의회 없음</td>
+<td>의사결정 구조</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>논문</td>
+<td>단순 요약</td>
+<td>토론/반박</td>
+</tr>
+<tr>
+<td><strong>Model Council</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>모델 평의회</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>3개 모델 기본 토론</li>
+<li>가중 투표 결과</li>
+<li>템플릿 3종</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>8개 모델 연동</li>
+<li>반박/추가 라운드</li>
+<li>커스텀 템플릿</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>자체 LoRA 모델</li>
+<li>실시간 토론 시각화</li>
+<li>API 제공</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>모델</h3>
+<ul>
+<li>HuggingFace (모델 허브)</li>
+<li>OpenAI (GPT API)</li>
+<li>Anthropic (Claude API)</li>
+</ul>
+<h3>학술</h3>
+<ul>
+<li>대학 연구소</li>
+<li>학술지</li>
+<li>KCI</li>
+</ul>
+<h3>기업</h3>
+<ul>
+<li>VC/액셀러레이터</li>
+<li>기업 R&D</li>
+<li>컨설팅펌</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>학술 커뮤니티 (논문 평가 데모)</li>
+<li>VC 커뮤니티 (투자 결정 케이스)</li>
+<li>개발자 블로그</li>
+<li>AI 컨퍼런스</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>성공 사례 ("이 평의회로 투자 실패 방지")</li>
+<li>오픈소스 기여</li>
+<li>API 생태계</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>평의회 개최 횟수</li>
+<li>모델 간 일치도 추이</li>
+<li>사용자 만족도</li>
+<li>API 호출량</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>할루시네이션 감소율: 40%+</li>
+<li>일치도: 70%+</li>
+<li>사용자 만족도: 4.2/5+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>모델 API 비용</strong>: 캐싱 + 로컬 모델 병행</li>
+<li><strong>응답 지연</strong>: 비동기 처리</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>단일 모델 경쟁</strong>: 집단지성 가치 설득</li>
+<li><strong>API 의존</strong>: 오픈소스 모델 비중 확대</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 3,000명</li>
+<li>템플릿 20종</li>
+<li>모델 8개 연동</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Enterprise 200개</li>
+<li>자체 LoRA 모델 10개</li>
+<li>학술 표준 도구화</li>
+<li>Series B 투자 (₩15B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>Model Council</strong>는 여러 AI 모델의 집단지성을 활용한 <strong>의사결정 및 평가 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>모델 평의회 구조 (위원장 + 전문 위원)</li>
+<li>사용자 설정 가능한 의사결정 방식</li>
+<li>다각적 검토를 통한 신뢰도 제고</li>
+<li>논문, 투자, 설계 등 범용적 활용</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 기술적 차별화와 시장성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 해설 뉴스 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 해설 뉴스 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>ExplainNews AI</strong> (익스플레인뉴스 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+뉴스 요약의 반대 개념으로, 뉴스를 단순히 줄이는 대신 배경 지식, 역사적 맥락, 전문가 해설을 덧붙여 깊이 있게 이해시켜주는 AI 뉴스 해설 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>요약의 반대</strong>: 짧게 줄이는 대신 깊이 있게 설명</li>
+<li><strong>배경 지식 제공</strong>: 뉴스의 역사적, 정치적, 사회적 맥락을 AI가 해설</li>
+<li><strong>다양한 해설</strong>: 매뉴얼 해설, 교재 해설, 뉴스 해설, 시 해설 제공</li>
+<li><strong>전문가 수준 이해</strong>: AI가 전문가처럼 배경 설명과 분석을 덧붙임</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 뉴스 AI 해설 (요약의 반대)</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 다양한 해설 유형</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 AI 맞춤형 해설 난이도</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>뉴스 수집</strong>: RSS, Scrapy</li>
+<li><strong>해설 생성</strong>: GPT-4, KoBART</li>
+<li><strong>맥락 검색</strong>: RAG, ChromaDB</li>
+<li><strong>난이도 조절</strong>: Few-shot Prompting</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, MongoDB</li>
+<li><strong>검색</strong>: Elasticsearch</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>3건/일, 기본 해설</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩9,900/월</td>
+<td>무제한, 맞춤형</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩19,900/월</td>
+<td>API, 팀, 보고서</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Pro 4,000명, 연 ₩475M</li>
+<li>3년차: Premium 500개사, 연 ₩1.2B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>뉴스 소비자</li>
+<li>학생/교육자</li>
+<li>직장인</li>
+<li>외국인</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>뉴스: ₩10조</li>
+<li>교육: ₩10조</li>
+<li>콘텐츠: ₩50조</li>
+<li>SOM: ₩300억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Naver 뉴스</td>
+<td>플랫폼</td>
+<td>깊이 부족</td>
+<td>해설 깊이</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>범용</td>
+<td>실시간 없음</td>
+<td>실시간 뉴스</td>
+</tr>
+<tr>
+<td>뉴닉</td>
+<td>요약</td>
+<td>해설 부족</td>
+<td>깊은 해설</td>
+</tr>
+<tr>
+<td><strong>ExplainNews</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>요약 반대+해설</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>뉴스 수집 및 해설</li>
+<li>기본 난이도</li>
+<li>2개 해설 유형</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>4개 해설 유형</li>
+<li>맞춤형 난이도</li>
+<li>알림</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>API 제공</li>
+<li>팀 기능</li>
+<li>다국어</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>미디어</h3>
+<ul>
+<li>뉴스 포털</li>
+<li>언론사</li>
+<li>교육 출판사</li>
+</ul>
+<h3>기술</h3>
+<ul>
+<li>AI 모델 제공사</li>
+<li>클라우드</li>
+<li>데이터 플랫폼</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>뉴스 소비자 커뮤니티</li>
+<li>학생 단톡방</li>
+<li>직장인 카페</li>
+<li>교사 포럼</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"뉴스를 이해하다" 홍보</li>
+<li>교육 콘텐츠 바이럴</li>
+<li>무료 체험 캠페인</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>해설 생성 수</li>
+<li>뉴스 수집 수</li>
+<li>사용자 이해도</li>
+<li>Pro 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>해설 품질: 90%+</li>
+<li>사실 확인: 95%+</li>
+<li>난이도 적절성: 88%+</li>
+<li>맥락 정확성: 92%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>실시간성</strong>: 스트리밍</li>
+<li><strong>정확성</strong>: 출처 검증</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>저작권</strong>: 요약 및 해설</li>
+<li><strong>편향</strong>: 다양한 관점</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 4,000명</li>
+<li>10만건 해설</li>
+<li>5개 해설 유형</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Premium 500개사</li>
+<li>100만건 해설</li>
+<li>연 매출 ₩1.2B</li>
+<li>Series A 투자 (₩3B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>ExplainNews AI</strong>는 뉴스 요약의 반대 개념으로, 뉴스를 단순히 줄이는 대신 배경 지식, 역사적 맥락, 전문가 해설을 덧붙여 깊이 있게 이해시켜주는 <strong>AI 뉴스 해설 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>짧게 줄이는 대신 깊이 있게 설명하는 요약의 반대 개념</li>
+<li>뉴스의 역사적, 정치적, 사회적 맥락을 AI가 해설</li>
+<li>매뉴얼 해설, 교재 해설, 뉴스 해설, 시 해설 제공</li>
+<li>AI가 전문가처럼 배경 설명과 분석을 덧붙임</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 뉴스를 진정으로 이해하게 만드는 AI 해설 플랫폼입니다.</p>
+</div>
+</body>
+</html>

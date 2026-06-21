@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 포토북 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 포토북 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>MemoryReel AI</strong> (메모리릴 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+사진 몇 장만 업로드하면 AI가 자동으로 감동적인 영상 포토앨범을 제작하여 소셜 공유까지 도와주는 서비스</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>초간단 제작</strong>: 사진 업로드 + 옵션 선택만으로 완성</li>
+<li><strong>AI 자동 편집</strong>: 최적의 순서, 전환 효과, 음악 자동 매칭</li>
+<li><strong>소셜 최적화</strong>: Instagram, YouTube, TikTok 포맷 자동 생성</li>
+<li><strong>빠른 제작</strong>: 5분 내 완성</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 사진 업로드 및 분석</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 스타일 선택</h3>
+<strong>템플릿 옵션</strong>:
+<ol>
+<li><strong>감성 여행</strong>: 잔잔한 음악 + 페이드 전환</li>
+<li><strong>활기찬 파티</strong>: 업템포 음악 + 빠른 컷</li>
+<li><strong>로맨틱</strong>: 피아노 음악 + 부드러운 전환</li>
+<li><strong>미니멀</strong>: 심플한 구성 + 모던 폰트</li>
+<li><strong>빈티지</strong>: 필름 효과 + 레트로 음악</li>
+</ol>
+<h3>2.3 AI 자동 편집</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.4 커스터마이징 옵션</h3>
+<ul>
+<li>음악 변경 (라이브러리 제공)</li>
+<li>텍스트 추가/편집</li>
+<li>사진 순서 조정</li>
+<li>전환 효과 변경</li>
+<li>로고/워터마크 추가</li>
+</ul>
+<h3>2.5 소셜 공유</h3>
+<strong>자동 포맷 생성</strong>:
+<ul>
+<li>Instagram 릴스 (9:16, 60초)</li>
+<li>YouTube 쇼츠 (9:16, 60초)</li>
+<li>TikTok (9:16, 60초)</li>
+<li>Facebook (16:9, 제한 없음)</li>
+<li>원본 고화질 (다운로드)</li>
+</ul>
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>이미지 분석</strong>: Google Vision API / AWS Rekognition</li>
+<li><strong>얼굴 인식</strong>: Face++ / DeepFace</li>
+<li><strong>음악 매칭</strong>: Spotify API + 감정 분석</li>
+<li><strong>영상 생성</strong>: FFmpeg + Python MoviePy</li>
+<li><strong>클라우드</strong>: AWS S3 + Lambda</li>
+</ul>
+<h3>처리 플로우</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>월 1개 제작, 워터마크 포함, 720p</td>
+</tr>
+<tr>
+<td>Basic</td>
+<td>₩9,900/월</td>
+<td>월 10개, 워터마크 제거, 1080p</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩19,900/월</td>
+<td>무제한, 4K, 프리미엄 음악, 우선 렌더링</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>별도 협의</td>
+<td>기업 이벤트, 브랜딩, API 제공</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>프리미엄 음악 라이브러리 (곡당 ₩1,000)</li>
+<li>템플릿 마켓플레이스 (디자이너 수익 공유)</li>
+<li>인쇄 서비스 연동 (포토북, 캘린더)</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: 사용자 5,000명, 연 매출 ₩600M</li>
+<li>3년차: 사용자 100,000명, 연 매출 ₩12B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 사용자</h3>
+<ol>
+<li><strong>여행객</strong>: 여행 추억 영상 제작</li>
+<li><strong>부모</strong>: 아이 성장 기록</li>
+<li><strong>커플</strong>: 기념일 영상</li>
+<li><strong>인플루언서</strong>: 소셜 콘텐츠 제작</li>
+<li><strong>기업</strong>: 이벤트 하이라이트</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 스마트폰 사용자: 4,500만 명</li>
+<li>월 1회 이상 사진 촬영: 3,000만 명</li>
+<li>TAM: ₩3조</li>
+<li>SAM: ₩5,000억</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Canva</td>
+<td>다양한 템플릿</td>
+<td>수동 편집 필요</td>
+<td>AI 자동화 부족</td>
+</tr>
+<tr>
+<td>InShot</td>
+<td>모바일 최적화</td>
+<td>복잡한 UI</td>
+<td>학습 곡선 높음</td>
+</tr>
+<tr>
+<td>Google Photos</td>
+<td>무료</td>
+<td>제한적 편집</td>
+<td>커스터마이징 약함</td>
+</tr>
+<tr>
+<td><strong>MemoryReel AI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>완전 자동 + 소셜 최적화</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (2개월): MVP</h3>
+<ul>
+<li>기본 사진 업로드</li>
+<li>3개 템플릿</li>
+<li>자동 영상 생성</li>
+<li>다운로드 기능</li>
+</ul>
+<h3>Phase 2 (2개월): 고도화</h3>
+<ul>
+<li>AI 얼굴 인식</li>
+<li>10개 템플릿</li>
+<li>소셜 포맷 자동 생성</li>
+<li>결제 시스템</li>
+</ul>
+<h3>Phase 3 (2개월): 프리미엄</h3>
+<ul>
+<li>음악 라이브러리 확장</li>
+<li>커스터마이징 고도화</li>
+<li>모바일 앱 (iOS/Android)</li>
+<li>템플릿 마켓플레이스</li>
+</ul>
+<h2>8. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>Instagram 광고</strong>: #여행스타그램 타겟</li>
+<li><strong>유튜브 튜토리얼</strong>: "여행 영상 만들기"</li>
+<li><strong>인플루언서 협업</strong>: 무료 Pro 플랜 제공</li>
+<li><strong>바이럴</strong>: 사용자 제작 영상 공유 이벤트</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>추천 프로그램</strong>: 친구 초대 시 무료 크레딧</li>
+<li><strong>시즌 마케팅</strong>: 졸업, 결혼, 크리스마스 시즌 공략</li>
+<li><strong>B2B</strong>: 웨딩 플래너, 여행사 파트너십</li>
+</ul>
+<h2>9. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 활성 사용자 (MAU)</li>
+<li>영상 제작 건수</li>
+<li>Free to Paid 전환율 (목표 8%)</li>
+<li>소셜 공유율</li>
+<li>평균 제작 시간</li>
+</ul>
+<h2>10. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>렌더링 속도</strong>: 클라우드 확장, 큐 시스템</li>
+<li><strong>저작권 (음악)</strong>: 로열티 프리 음악 확보</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>경쟁 심화</strong>: AI 차별화, 빠른 기능 개선</li>
+<li><strong>사용자 이탈</strong>: 무료 플랜 매력도 유지</li>
+</ul>
+<h2>11. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 사용자 500명</li>
+<li>월 5,000개 영상 제작</li>
+<li>인스타그램 팔로워 10,000명</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Pro 사용자 10,000명</li>
+<li>월 100,000개 영상 제작</li>
+<li>Series A 투자 유치 (₩3B)</li>
+</ul>
+<h2>12. 결론</h2>
+
+<p><strong>MemoryReel AI</strong>는 누구나 쉽게 감동적인 영상 포토앨범을 만들 수 있는 <strong>AI 영상 제작 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>완전 자동 AI 편집</li>
+<li>소셜 미디어 최적화</li>
+<li>5분 내 제작 완료</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 2개월 내 MVP 출시, 소셜 트렌드에 맞춘 빠른 성장 가능합니다.</p>
+</div>
+</body>
+</html>

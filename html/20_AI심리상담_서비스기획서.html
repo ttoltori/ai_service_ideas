@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 심리상담 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 심리상담 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>MindAI</strong> (마인드AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI 기반 24시간 심리상담 및 정신건강 관리 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>24시간 상담</strong>: 언제든 대화 가능</li>
+<li><strong>익명성 보장</strong>: 부담 없는 상담</li>
+<li><strong>저렴한 비용</strong>: 전문 상담의 1/10</li>
+<li><strong>맞춤형 케어</strong>: 개인별 관리</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 챗봇 상담</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 감정 일기</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 심리 검사</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 전문가 매칭</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>2.5 자가 치료 프로그램</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>챗봇</strong>: GPT-4, Fine-tuning</li>
+<li><strong>감정 분석</strong>: BERT, Sentiment Analysis</li>
+<li><strong>음성 분석</strong>: Prosody Analysis</li>
+<li><strong>위험 탐지</strong>: Anomaly Detection</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + Django</li>
+<li><strong>프론트엔드</strong>: React + React Native</li>
+<li><strong>화상</strong>: WebRTC</li>
+<li><strong>데이터베이스</strong>: PostgreSQL (암호화)</li>
+</ul>
+<h3>보안</h3>
+<ul>
+<li>종단간 암호화 (E2E)</li>
+<li>익명화 처리</li>
+<li>HIPAA 준수</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>AI 챗봇 일 3회, 감정 일기</td>
+</tr>
+<tr>
+<td>Basic</td>
+<td>₩9,900/월</td>
+<td>무제한 챗봇, 심리 검사</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩29,900/월</td>
+<td>CBT 프로그램, 전문가 1회</td>
+</tr>
+<tr>
+<td>Therapy</td>
+<td>₩99,000/월</td>
+<td>전문가 월 4회</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>전문가 상담: 건당 ₩50,000 (수수료 30%)</li>
+<li>기업 복지: B2B ₩5,000/인</li>
+<li>보험 제휴: 데이터 제공</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Basic 1,000명, Premium 100명, 연 매출 ₩150M</li>
+<li>3년차: Basic 10,000명, Premium 1,000명, 연 매출 ₩1.5B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>2030세대</strong>: 우울·불안 증가</li>
+<li><strong>직장인</strong>: 번아웃, 스트레스</li>
+<li><strong>대학생</strong>: 학업 스트레스</li>
+<li><strong>중장년</strong>: 우울증, 불면</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 정신건강 시장: ₩3조</li>
+<li>온라인 상담: ₩500억</li>
+<li>AI 상담: ₩100억</li>
+<li>SOM: ₩10억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>마음이음</td>
+<td>정부 지원</td>
+<td>AI 없음</td>
+<td>AI 24시간</td>
+</tr>
+<tr>
+<td>트로스트</td>
+<td>전문가 많음</td>
+<td>비쌈</td>
+<td>저렴한 가격</td>
+</tr>
+<tr>
+<td>헬로스마일</td>
+<td>기업 복지</td>
+<td>개인 서비스 약함</td>
+<td>B2C 강화</td>
+</tr>
+<tr>
+<td><strong>MindAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI + 전문가</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>AI 챗봇</li>
+<li>감정 일기</li>
+<li>심리 검사</li>
+</ul>
+<h3>Phase 2 (3개월): 전문가</h3>
+<ul>
+<li>상담사 매칭</li>
+<li>화상 상담</li>
+<li>예약 시스템</li>
+</ul>
+<h3>Phase 3 (3개월): 치료</h3>
+<ul>
+<li>CBT 프로그램</li>
+<li>위기 개입</li>
+<li>커뮤니티</li>
+</ul>
+<h2>8. 법적 고려사항</h2>
+
+<h3>의료법 준수</h3>
+<ul>
+<li>AI는 "참고용" 정보만 제공</li>
+<li>진단·치료 아님 명시</li>
+<li>전문가 연결 권장</li>
+</ul>
+<h3>개인정보보호</h3>
+<ul>
+<li>익명 상담 옵션</li>
+<li>데이터 암호화</li>
+<li>최소 정보 수집</li>
+</ul>
+<h3>위기 대응</h3>
+<ul>
+<li>자살 위험 탐지</li>
+<li>즉시 전문가 연결</li>
+<li>응급 서비스 연계</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 1개월 Premium 무료</li>
+<li><strong>SNS</strong>: 정신건강 캠페인</li>
+<li><strong>유튜버</strong>: 멘탈 케어 채널 협업</li>
+<li><strong>대학</strong>: 학생 상담 제휴</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>기업 복지</strong>: B2B 영업</li>
+<li><strong>보험사 제휴</strong>: 할인 혜택</li>
+<li><strong>커뮤니티</strong>: 익명 지지 그룹</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>일간 활성 사용자 (DAU)</li>
+<li>상담 만족도</li>
+<li>증상 개선율</li>
+<li>전문가 전환율</li>
+<li>재방문율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 품질</h3>
+<ul>
+<li>전문가 검증</li>
+<li>지속적 학습</li>
+<li>피드백 반영</li>
+</ul>
+<h3>상담사 검증</h3>
+<ul>
+<li>자격증 확인</li>
+<li>경력 검증</li>
+<li>리뷰 시스템</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>의료적 리스크</h3>
+<ul>
+<li><strong>오진</strong>: 전문가 확인 권장</li>
+<li><strong>자살 위험</strong>: 즉시 개입 시스템</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>의료법 위반</strong>: 진단 아닌 상담</li>
+<li><strong>개인정보 유출</strong>: 강력한 암호화</li>
+</ul>
+<h3>윤리적 리스크</h3>
+<ul>
+<li><strong>AI 의존</strong>: 전문가 병행 권장</li>
+<li><strong>데이터 오용</strong>: 투명한 사용 정책</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Basic 사용자 1,000명</li>
+<li>일간 상담 3,000건</li>
+<li>전문가 파트너 50명</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Basic 사용자 10,000명</li>
+<li>Premium 사용자 1,000명</li>
+<li>기업 고객 50개사</li>
+<li>Series A 투자 유치 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>MindAI</strong>는 AI 기술로 정신건강을 케어하는 <strong>심리상담 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>24시간 AI 상담</li>
+<li>저렴한 비용</li>
+<li>전문가 연결</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

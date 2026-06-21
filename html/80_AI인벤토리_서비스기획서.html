@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 인벤토리 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 인벤토리 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>MyCollection AI</strong> (마이컬렉션 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+사진으로 물건을 촬영하면 AI가 자동으로 인식하고 인벤토리를 관리하며, 같은 상품을 가진 사람들과 소셜 네트워킹하고 물건의 스토리를 공유하는 AI 소장품 관리 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>사진 기반 자동 인식</strong>: 사진만 찍으면 AI가 상품 정보와 제원 자동 인식</li>
+<li><strong>스마트 인벤토리</strong>: 사진과 텍스트를 연계하여 체계적 관리</li>
+<li><strong>소셜 네트워킹</strong>: 같은 상품/책을 가진 사람들과 자동 매칭</li>
+<li><strong>스토리 공유</strong>: 물건에 담긴 사연과 추억을 공유하는 커뮤니티</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 사진 기반 자동 인벤토리</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 소셜 네트워킹</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 인벤토리 스토리 공유</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>물체 인식</strong>: ResNet, EfficientNet</li>
+<li><strong>OCR</strong>: Tesseract, Google Vision</li>
+<li><strong>DB 매칭</strong>: ISBN 검색, 상품 DB</li>
+<li><strong>추천</strong>: Collaborative Filtering</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>모바일</strong>: Flutter (iOS/Android)</li>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>DB</strong>: PostgreSQL, MongoDB</li>
+<li><strong>스토리지</strong>: AWS S3</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무례</td>
+<td>50개, 기본 인식</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩4,900/월</td>
+<td>무제한, 소셜, 스토리</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩14,900/월</td>
+<td>가족 공유, API, 백업</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Pro 8,000명, 연 ₩470M</li>
+<li>3년차: Premium 2,000명, 연 ₩1.5B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>책 수집가</li>
+<li>피규어/굿즈 수집가</li>
+<li>와인/위스키 수집가</li>
+<li>일반 소장품 관리자</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>수집 시장: ₩5조</li>
+<li>중고 거래: ₩10조</li>
+<li>커뮤니티: ₩3조</li>
+<li>SOM: ₩300억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>당근마켓</td>
+<td>거래</td>
+<td>인벤토리 관리 없음</td>
+<td>소셜 네트워킹</td>
+</tr>
+<tr>
+<td>에브리타임</td>
+<td>커뮤니티</td>
+<td>물건 관리 없음</td>
+<td>AI 자동 인식</td>
+</tr>
+<tr>
+<td>엑셀</td>
+<td>유연</td>
+<td>모바일 불편</td>
+<td>사진 연동</td>
+</tr>
+<tr>
+<td><strong>MyCollection</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI+소셜+스토리</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>사진 기본 인식</li>
+<li>인벤토리 관리</li>
+<li>기본 소셜</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>고급 제원 인식</li>
+<li>소셜 네트워킹</li>
+<li>스토리 기능</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>가족 공유</li>
+<li>API 제공</li>
+<li>중고 거래 연계</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>플랫폼</h3>
+<ul>
+<li>중고 거래 플랫폼</li>
+<li>책 플랫폼</li>
+<li>쇼핑몰</li>
+</ul>
+<h3>데이터</h3>
+<ul>
+<li>ISBN DB</li>
+<li>상품 정보 DB</li>
+<li>가격 추이 DB</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>책 수집가 커뮤니티</li>
+<li>피규어 커뮤니티</li>
+<li>와인 애호가 모임</li>
+<li>미니멀리스트 그룹</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"내 물건의 가치를</li>
+</ul>   기록하세요" 홍보
+<ul>
+<li>스토리 콘텐츠 바이럴</li>
+<li>무료 체험 캠페인</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>등록 물건 수</li>
+<li>AI 인식 정확도</li>
+<li>소셜 활성도</li>
+<li>Pro 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>물체 인식: 90%+</li>
+<li>OCR 정확도: 92%+</li>
+<li>제원 매칭: 85%+</li>
+<li>상태 분석: 80%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>인식 오류</strong>: 사용자 수정 UI</li>
+<li><strong>DB 부족</strong>: 크라우드소싱</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>개인정보</strong>: 프라이버시 설정</li>
+<li><strong>중고 거래 연계</strong>: 신뢰 시스템</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>MAU 15만</li>
+<li>500만개 물건 등록</li>
+<li>Pro 8,000명</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Premium 2,000명</li>
+<li>5,000만개 물건 등록</li>
+<li>연 매출 ₩1.5B</li>
+<li>Series A 투자 (₩3B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>MyCollection AI</strong>는 사진으로 물건을 촬영하면 AI가 자동으로 인식하고 인벤토리를 관리하며, 같은 상품을 가진 사람들과 소셜 네트워킹하고 물건의 스토리를 공유하는 <strong>AI 소장품 관리 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>사진만으로 상품 정보와 제원 자동 인식</li>
+<li>같은 물건을 가진 사람들과 자동 매칭</li>
+<li>물건에 담긴 추억과 사연 공유 커뮤니티</li>
+<li>책/피규어/와인 등 다양한 카테고리 지원</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 소장품의 가치를 기록하고 공유하는 AI 플랫폼입니다.</p>
+</div>
+</body>
+</html>

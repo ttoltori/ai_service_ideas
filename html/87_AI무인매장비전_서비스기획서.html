@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 무인매장 비전 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 무인매장 비전 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>StoreVision AI</strong> (스토어비전 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+무인매장 내 CCTV를 AI 비전으로 분석하여 실시간 재고 파악과 고객 동선 분석을 제공하는 스마트 리테일 운영 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>실시간 재고 파악</strong>: AI 비전으로 진열대 상품을 자동 인식하고 재고 현황 실시간 제공</li>
+<li><strong>고객 동선 분석</strong>: 방문 고객의 이동 경로와 체류 시간을 AI로 분석</li>
+<li><strong>자동화 매장 운영</strong>: 매장주 없이도 재고와 동선 데이터 기반 운영 최적화</li>
+<li><strong>저비용 도입</strong>: 기존 CCTV에 AI를 덧씌워 별도 하드웨어 없이 스마트 매장 구축</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 재고 파악</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 동선 분석 + 히트맵</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 매장주 앱 + 알림</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>객체 인식</strong>: YOLOv8, Detectron2</li>
+<li><strong>동선 추적</strong>: DeepSORT, ByteTrack</li>
+<li><strong>재고 분류</strong>: EfficientNet, CLIP</li>
+<li><strong>히트맵 생성</strong>: OpenCV, NumPy</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, Redis, InfluxDB (시계열)</li>
+<li><strong>비디오</strong>: FFmpeg, RTSP</li>
+<li><strong>엣지</strong>: NVIDIA Jetson, ONNX Runtime</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>₩49,900/월</td>
+<td>1매장, 재고+동선</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩99,900/월</td>
+<td>3매장, 예측, API</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>₩299,900/월</td>
+<td>무제한, 온프레미스</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Basic 100개소, 연 ₩60M</li>
+<li>3년차: Enterprise 50개 프랜차이즈, 연 ₩1.8B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>무인편의점 점주</li>
+<li>무인카페 운영자</li>
+<li>스마트 자판기 운영사</li>
+<li>프랜차이즈 본사</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>무인매장: ₩5,000억</li>
+<li>스마트 리테일: ₩2조</li>
+<li>CCTV AI: ₩3,000억</li>
+<li>SOM: ₩300억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Amazon Go</td>
+<td>기술</td>
+<td>해외, 고가</td>
+<td>국내 최적화</td>
+</tr>
+<tr>
+<td>기존 CCTV</td>
+<td>가격</td>
+<td>AI 없음</td>
+<td>AI 통합</td>
+</tr>
+<tr>
+<td>POS</td>
+<td>판매</td>
+<td>재고 불확실</td>
+<td>비전 기반</td>
+</tr>
+<tr>
+<td><strong>StoreVision</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>기존 CCTV+AI</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>CCTV 연동 객체 인식</li>
+<li>재고 카운팅</li>
+<li>기본 알림</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>동선 추적 및 히트맵</li>
+<li>예측 분석</li>
+<li>매장주 앱</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>프랜차이즈 대시보드</li>
+<li>온프레미스</li>
+<li>API 제공</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>하드웨어</h3>
+<ul>
+<li>CCTV 제조사</li>
+<li>NVIDIA Jetson</li>
+<li>서버 호스팅</li>
+</ul>
+<h3>유통</h3>
+<ul>
+<li>무인매장 솔루션사</li>
+<li>편의점 본사</li>
+<li>프랜차이즈</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>무인매장 운영자 커뮤니티</li>
+<li>편의점 점주 단톡방</li>
+<li>창업 박람회</li>
+<li>스마트 리테일 세미나</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"기존 CCTV 그대로,</li>
+</ul>   AI만 추가" 홍보
+<ul>
+<li>1개월 무료 체험</li>
+<li>프랜차이즈 단체 제안</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>연동 매장 수</li>
+<li>재고 인식 정확도</li>
+<li>동선 추적률</li>
+<li>고객 이탈 감소율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>재고 인식: 95%+</li>
+<li>동선 추적: 92%+</li>
+<li>객체 분류: 96%+</li>
+<li>실시간 처리: 30fps</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>조명 변화</strong>: 다양한 환경 학습</li>
+<li><strong>가림</strong>: 다중 카메라 연동</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>개인정보</strong>: 얼굴 마스킹 필수</li>
+<li><strong>법적</strong>: 개인정보보호법 준수</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Basic 100개소</li>
+<li>10개 프랜차이즈 테스트</li>
+<li>연 매출 ₩60M</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Enterprise 50개 프랜차이즈</li>
+<li>500개 매장 연동</li>
+<li>연 매출 ₩1.8B</li>
+<li>Series A 투자 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>StoreVision AI</strong>는 무인매장 내 CCTV를 AI 비전으로 분석하여 실시간 재고 파악과 고객 동선 분석을 제공하는 <strong>스마트 리테일 운영 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>기존 CCTV에 AI만 덧씌워 별도 하드웨어 없이 도입</li>
+<li>실시간 재고 파악 및 자동 보충 알림</li>
+<li>고객 동선 히트맵과 AI 운영 제안</li>
+<li>저비용으로 스마트 매장 구축 가능</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 무인매장의 재고와 동선을 AI로 관리하는 스마트 리테일 혁명입니다.</p>
+</div>
+</body>
+</html>

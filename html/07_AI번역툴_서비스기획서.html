@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 번역툴 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 번역툴 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>TransLingo AI</strong> (트랜스링고 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+문맥과 전문 분야를 이해하는 AI 기반 고품질 번역 도구 - 단순 번역을 넘어 현지화까지</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>문맥 이해</strong>: 단순 단어 번역이 아닌 맥락 기반 번역</li>
+<li><strong>전문 분야 특화</strong>: 법률, 의료, 기술 등 도메인별 번역</li>
+<li><strong>실시간 협업</strong>: 팀 단위 번역 프로젝트 관리</li>
+<li><strong>품질 보증</strong>: 전문 번역가 검수 옵션</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 스마트 번역 엔진</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<p><h3>2.2 전문 분야 모드</h3>
+<strong>지원 도메인</strong>:
+<ol>
+<li><strong>법률</strong>: 계약서, 소송 문서</li>
+<li><strong>의료</strong>: 논문, 진단서</li>
+<li><strong>기술</strong>: 매뉴얼, 특허</li>
+<li><strong>비즈니스</strong>: 제안서, 보고서</li>
+<li><strong>마케팅</strong>: 광고 문구, 웹사이트</li>
+</ol>
+각 분야별 전문 용어집 및 스타일 가이드 적용</p>
+
+<h3>2.3 문서 번역 및 포맷 유지</h3>
+<ul>
+<li>PDF, Word, Excel, PPT 지원</li>
+<li>원본 레이아웃 유지</li>
+<li>이미지 내 텍스트 OCR 번역</li>
+<li>표, 차트 자동 번역</li>
+</ul>
+<h3>2.4 실시간 협업 기능</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.5 용어집 관리</h3>
+<ul>
+<li>기업/프로젝트별 커스텀 용어집</li>
+<li>일관성 있는 번역 보장</li>
+<li>금지어 설정</li>
+<li>브랜드 네이밍 고정</li>
+</ul>
+<h3>2.6 번역 메모리 (TM)</h3>
+<ul>
+<li>과거 번역 내용 학습</li>
+<li>유사 문장 자동 매칭</li>
+<li>번역 속도 향상</li>
+<li>비용 절감</li>
+</ul>
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>기본 엔진</strong>: GPT-4 + Claude</li>
+<li><strong>전문 분야</strong>: 도메인별 파인튜닝 모델</li>
+<li><strong>용어 관리</strong>: RAG + Vector DB (Pinecone)</li>
+<li><strong>품질 평가</strong>: BLEU, COMET 스코어</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: Next.js + React</li>
+<li><strong>문서 처리</strong>: Apache Tika, PyPDF2</li>
+<li><strong>OCR</strong>: Google Vision API / Tesseract</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + Redis</li>
+</ul>
+<h3>처리 플로우</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>월 5,000자, 기본 번역</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩29,000/월</td>
+<td>월 100,000자, 전문 분야, 문서 번역</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>₩99,000/월</td>
+<td>5인, 무제한, 협업 기능, 용어집</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>별도 협의</td>
+<td>맞춤형, API, 전담 지원, 번역가 검수</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li><strong>전문 번역가 검수</strong>: 1자당 ₩50-₩100</li>
+<li><strong>API 사용료</strong>: 1,000자당 ₩1,000</li>
+<li><strong>커스텀 모델 훈련</strong>: 프로젝트당 ₩5M-₩20M</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Pro 500명, Team 50팀, 연 매출 ₩300M</li>
+<li>3년차: Pro 5,000명, Team 500팀, Enterprise 20곳, 연 매출 ₩5B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>번역 에이전시</strong>: 생산성 향상 도구</li>
+<li><strong>글로벌 기업</strong>: 내부 문서 번역</li>
+<li><strong>스타트업</strong>: 해외 진출 준비</li>
+<li><strong>연구자</strong>: 논문 번역</li>
+<li><strong>법무법인</strong>: 계약서, 소송 문서</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>글로벌 번역 시장: $50B</li>
+<li>국내 번역 시장: ₩3조</li>
+<li>AI 번역 도구 시장: ₩5,000억</li>
+<li>SOM: ₩300억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Google Translate</td>
+<td>무료, 빠름</td>
+<td>품질 낮음</td>
+<td>전문성 부족</td>
+</tr>
+<tr>
+<td>DeepL</td>
+<td>품질 우수</td>
+<td>협업 기능 약함</td>
+<td>팀 기능 부재</td>
+</tr>
+<tr>
+<td>Papago</td>
+<td>한국어 강점</td>
+<td>비즈니스 기능 약함</td>
+<td>B2B 기능 부족</td>
+</tr>
+<tr>
+<td><strong>TransLingo AI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>전문 분야 + 협업</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (2개월): MVP</h3>
+<ul>
+<li>기본 번역 엔진 (영↔한)</li>
+<li>웹 인터페이스</li>
+<li>3개 전문 분야 (법률, 의료, 기술)</li>
+</ul>
+<h3>Phase 2 (2개월): 고도화</h3>
+<ul>
+<li>문서 번역 (PDF, Word)</li>
+<li>용어집 관리</li>
+<li>번역 메모리</li>
+<li>5개 언어 추가 (일, 중, 스페인, 프랑스, 독일)</li>
+</ul>
+<h3>Phase 3 (2개월): 협업 기능</h3>
+<ul>
+<li>팀 워크스페이스</li>
+<li>실시간 협업</li>
+<li>버전 관리</li>
+<li>API 제공</li>
+</ul>
+<h2>8. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 1개월 Pro 플랜 무료</li>
+<li><strong>콘텐츠 마케팅</strong>: "번역 품질 비교" 블로그</li>
+<li><strong>LinkedIn 광고</strong>: B2B 타겟</li>
+<li><strong>번역 커뮤니티</strong>: 프로즈 등 참여</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>파트너십</strong>: 번역 에이전시 제휴</li>
+<li><strong>대학 협력</strong>: 연구자 대상 할인</li>
+<li><strong>기업 영업</strong>: HR, 법무팀 타겟</li>
+</ul>
+<h2>9. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 번역 문자 수</li>
+<li>번역 품질 점수 (사용자 평가)</li>
+<li>Free to Paid 전환율 (목표 10%)</li>
+<li>기업 고객 수</li>
+<li>API 사용량</li>
+</ul>
+<h2>10. 품질 보증 전략</h2>
+
+<h3>AI 품질 향상</h3>
+<ul>
+<li>사용자 피드백 학습</li>
+<li>A/B 테스트</li>
+<li>전문가 검수 데이터 추가</li>
+</ul>
+<h3>인간 검수 옵션</h3>
+<ul>
+<li>전문 번역가 네트워크 구축</li>
+<li>24시간 내 검수 완료</li>
+<li>품질 보증 (재번역 무료)</li>
+</ul>
+<h2>11. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>AI 오역</strong>: 신뢰도 점수 표시, 검수 옵션</li>
+<li><strong>API 비용</strong>: 효율적인 캐싱, 자체 모델 개발</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>대기업 경쟁</strong>: 전문 분야 특화로 차별화</li>
+<li><strong>가격 경쟁</strong>: 품질과 협업 기능으로 프리미엄 포지셔닝</li>
+</ul>
+<h2>12. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 사용자 500명</li>
+<li>주요 번역 에이전시 3곳 파트너십</li>
+<li>월간 번역량 1억 자</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Pro 사용자 5,000명</li>
+<li>Enterprise 고객 20곳</li>
+<li>10개 언어 지원</li>
+<li>Series A 투자 유치 (₩3B)</li>
+</ul>
+<h2>13. 결론</h2>
+
+<p><strong>TransLingo AI</strong>는 전문 분야에 특화된 고품질 AI 번역 플랫폼입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>도메인별 전문 번역</li>
+<li>팀 협업 기능</li>
+<li>번역 메모리 및 용어집 관리</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 2개월 내 MVP 출시, 기존 번역 시장의 틈새 공략 가능합니다.</p>
+</div>
+</body>
+</html>

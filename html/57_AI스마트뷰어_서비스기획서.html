@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 스마트 뷰어 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 스마트 뷰어 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>DocuMind AI</strong> (도큐마인드 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+JSON, PDF, 외국어 문서를 AI로 분석하고 요약하며 비교하고 학습까지 돕는 스마트 문서 뷰어 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>AI 문서 분석</strong>: JSON/PDF/외국어 문서를 AI로 자동 분석 및 요약</li>
+<li><strong>비교 분석</strong>: 문서 간 AI 기반 차이점 및 유사점 비교</li>
+<li><strong>학습 통합</strong>: 단어 학습, 퀴즈까지 제공하는 올인원 문서 도구</li>
+<li><strong>참고자료 자동 조사</strong>: 문서 내용 기반으로 관련 자료 자동 탐색</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 JSON 뷰어 + AI 분석</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 PDF 뷰어 + AI 요약</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 내용학습 퀴즈 + 참고자료</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>문서 파싱</strong>: PyPDF2, pdfplumber, json5</li>
+<li><strong>요약/분석</strong>: GPT-4, KoBART</li>
+<li><strong>번역</strong>: DeepL API, Papago</li>
+<li><strong>퀴즈 생성</strong>: T5, GPT-4</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, MongoDB</li>
+<li><strong>파일 처리</strong>: AWS S3</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>기본 뷰어, 일일 3회 AI</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩19,900/월</td>
+<td>무제한 AI, 퀴즈, 비교</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>₩49,900/월</td>
+<td>팀 공유, API, 관리자</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예측</h3>
+<ul>
+<li>1년차: Pro 5,000명, 연 ₩1.2B</li>
+<li>3년차: Team 300개, 연 ₩3B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>개발자 (JSON/API 분석)</li>
+<li>학생/연구자 (PDF 논문)</li>
+<li>직장인 (외국어 문서)</li>
+<li>교육기관</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>개발자 툴: ₩5,000억</li>
+<li>학습 앱: ₩3조</li>
+<li>문서 관리: ₩2조</li>
+<li>SOM: ₩200억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>VS Code</td>
+<td>편집</td>
+<td>AI 없음</td>
+<td>AI 분석</td>
+</tr>
+<tr>
+<td>Notion</td>
+<td>협업</td>
+<td>문서 뷰어 약함</td>
+<td>전문 뷰어</td>
+</tr>
+<tr>
+<td>DeepL</td>
+<td>번역</td>
+<td>통합 부족</td>
+<td>올인원</td>
+</tr>
+<tr>
+<td><strong>DocuMind</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>뷰어+AI+학습</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>JSON/PDF 뷰어</li>
+<li>기본 AI 요약</li>
+<li>단어 학습</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>문서 비교 분석</li>
+<li>퀴즈 생성</li>
+<li>참고자료 조사</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>팀 공유</li>
+<li>API 제공</li>
+<li>커스텀 템플릿</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>기술</h3>
+<ul>
+<li>번역 API</li>
+<li>학술 DB</li>
+<li>교육 플랫폼</li>
+</ul>
+<h3>출판</h3>
+<ul>
+<li>전자책 제공사</li>
+<li>학회</li>
+<li>교재 출판사</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>개발자 커뮤니티</li>
+<li>대학생 단톡방</li>
+<li>직장인 스터디</li>
+<li>교육 박람회</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"AI가 읽어주는 문서" 홍보</li>
+<li>학습 퀴즈 바이럴</li>
+<li>무료 티어로 입장 장벽 낮춤</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>문서 처리 수</li>
+<li>AI 요약 사용률</li>
+<li>퀴즈 완료율</li>
+<li>Pro 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>요약 정확성: 90%+</li>
+<li>번역 품질: BLEU 40+</li>
+<li>퀴즈 적절성: 85%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>파일 크기</strong>: 분할 처리</li>
+<li><strong>포맷 호환</strong>: 다양한 파서</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>가격 민감도</strong>: 무료 티어</li>
+<li><strong>경쟁</strong>: AI 기능 차별화</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 5,000명</li>
+<li>일일 10만 문서 처리</li>
+<li>3개 포맷 완벽 지원</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Team 300개</li>
+<li>10개 포맷 지원</li>
+<li>학습 콘텐츠 10만개</li>
+<li>Series B 투자 (₩10B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>DocuMind AI</strong>는 JSON, PDF, 외국어 문서를 AI로 분석하고 요약하며 비교하고 학습까지 돕는 <strong>스마트 문서 뷰어 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>뷰어 + AI 분석 + 학습의 통합</li>
+<li>문서 비교 및 참고자료 자동 조사</li>
+<li>다양한 포맷 지원</li>
+<li>단어 학습과 퀴즈까지 포함</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 개발자와 학습자의 명확한 니즈를 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

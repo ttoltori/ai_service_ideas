@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 여행 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 여행 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>TravelAI</strong> (트래블AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI 기반 개인 맞춤 여행 계획 및 추천 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>맞춤 일정</strong>: AI 개인화 여행 계획</li>
+<li><strong>실시간 추천</strong>: 현지 정보 제공</li>
+<li><strong>가격 최적화</strong>: 최저가 항공·숙박</li>
+<li><strong>시간 절약</strong>: 계획 시간 90% 단축</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 여행 계획</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 실시간 추천</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 가격 최적화</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 현지 가이드</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>2.5 여행 비서</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>추천</strong>: Collaborative Filtering, Content-Based</li>
+<li><strong>최적화</strong>: Genetic Algorithm</li>
+<li><strong>예측</strong>: Time Series, Prophet</li>
+<li><strong>NLP</strong>: GPT-4, 번역</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React Native (앱)</li>
+<li><strong>지도</strong>: Google Maps API</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + Elasticsearch</li>
+</ul>
+<h3>외부 API</h3>
+<ul>
+<li>항공: Skyscanner, Amadeus</li>
+<li>숙박: Booking.com, Airbnb</li>
+<li>리뷰: TripAdvisor, Google</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>기본 계획, 광고 포함</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩9,900/월</td>
+<td>무제한 계획, 광고 제거</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩19,900/월</td>
+<td>실시간 비서, 우선 지원</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>예약 수수료: 5-10%</li>
+<li>광고: 여행사, 호텔</li>
+<li>제휴: 항공사, 숙박</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Premium 10,000명, 연 매출 ₩1.2B</li>
+<li>3년차: Premium 100,000명, 연 매출 ₩12B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>밀레니얼</strong>: 20-30대</li>
+<li><strong>가족</strong>: 자녀 동반</li>
+<li><strong>시니어</strong>: 50-60대</li>
+<li><strong>비즈니스</strong>: 출장</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 해외여행: 연 2,000만 명</li>
+<li>여행 앱 시장: ₩500억</li>
+<li>SOM: ₩50억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>마이리얼트립</td>
+<td>액티비티</td>
+<td>AI 없음</td>
+<td>AI 계획</td>
+</tr>
+<tr>
+<td>트립어드바이저</td>
+<td>리뷰</td>
+<td>계획 약함</td>
+<td>통합 솔루션</td>
+</tr>
+<tr>
+<td>구글 트립</td>
+<td>통합</td>
+<td>개인화 약함</td>
+<td>개인화 강화</td>
+</tr>
+<tr>
+<td><strong>TravelAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI + 개인화</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>AI 계획 생성</li>
+<li>가격 비교</li>
+<li>기본 앱</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>실시간 추천</li>
+<li>현지 가이드</li>
+<li>예약 통합</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>AI 비서</li>
+<li>음성 가이드</li>
+<li>AR 가이드</li>
+</ul>
+<h2>8. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 1개월 Premium 무료</li>
+<li><strong>인플루언서</strong>: 여행 유튜버 협업</li>
+<li><strong>이벤트</strong>: 여행 계획 공모전</li>
+<li><strong>SNS</strong>: 인스타그램, 틱톡</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>바이럴</strong>: 추천 이벤트</li>
+<li><strong>파트너십</strong>: 여행사 제휴</li>
+<li><strong>콘텐츠</strong>: 여행 가이드</li>
+</ul>
+<h2>9. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 활성 사용자 (MAU)</li>
+<li>계획 생성 수</li>
+<li>예약 전환율</li>
+<li>고객 만족도 (CSAT)</li>
+<li>재사용률</li>
+</ul>
+<h2>10. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>추천 품질</strong>: 지속적 학습</li>
+<li><strong>API 의존</strong>: 다중 공급자</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>경쟁</strong>: 차별화 강화</li>
+<li><strong>수수료</strong>: 가치 제공</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>여행업 등록</strong>: 법률 검토</li>
+<li><strong>개인정보</strong>: 암호화</li>
+</ul>
+<h2>11. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Premium 사용자 10,000명</li>
+<li>월간 계획 생성 50,000건</li>
+<li>앱 다운로드 100,000건</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Premium 사용자 100,000명</li>
+<li>월간 계획 생성 500,000건</li>
+<li>해외 진출 (동남아)</li>
+<li>Series A 투자 유치 (₩10B)</li>
+</ul>
+<h2>12. 결론</h2>
+
+<p><strong>TravelAI</strong>는 AI 기술로 여행을 혁신하는 <strong>여행 계획 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>AI 맞춤 계획</li>
+<li>실시간 추천</li>
+<li>가격 최적화</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

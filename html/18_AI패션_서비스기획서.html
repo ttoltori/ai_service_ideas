@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 패션 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 패션 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>StyleAI</strong> (스타일AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI 기반 개인 맞춤형 패션 스타일링 및 쇼핑 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>가상 피팅</strong>: AI로 옷 입어보기</li>
+<li><strong>스타일 추천</strong>: 개인 취향 맞춤 코디</li>
+<li><strong>트렌드 분석</strong>: 실시간 패션 트렌드</li>
+<li><strong>스마트 쇼핑</strong>: 최저가 자동 검색</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 가상 피팅</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 퍼스널 스타일링</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 트렌드 분석</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 스마트 쇼핑</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h3>2.5 옷장 관리</h3>
+<<<CODE<em>BLOCK</em>4>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>가상 피팅</strong>: GAN, Pose Estimation</li>
+<li><strong>체형 분석</strong>: Computer Vision</li>
+<li><strong>스타일 추천</strong>: Collaborative Filtering</li>
+<li><strong>트렌드 분석</strong>: NLP, 크롤링</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + Django</li>
+<li><strong>프론트엔드</strong>: React + Three.js</li>
+<li><strong>모바일</strong>: React Native</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + MongoDB</li>
+</ul>
+<h3>처리 플로우</h3>
+<<<CODE<em>BLOCK</em>5>>>
+
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>월 3회 가상 피팅</td>
+</tr>
+<tr>
+<td>Basic</td>
+<td>₩9,900/월</td>
+<td>무제한 피팅, 스타일링</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩29,900/월</td>
+<td>전문가 상담, 트렌드 리포트</td>
+</tr>
+<tr>
+<td>VIP</td>
+<td>₩99,000/월</td>
+<td>1:1 스타일리스트, 우선 배송</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>쇼핑몰 제휴 수수료: 5-10%</li>
+<li>광고: 브랜드 협찬</li>
+<li>스타일링 서비스: 건당 ₩50,000</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Basic 1,000명, 제휴 수수료 ₩50M, 연 매출 ₩170M</li>
+<li>3년차: Basic 10,000명, Premium 1,000명, 연 매출 ₩1.7B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>2030 여성</strong>: 패션 관심 높음</li>
+<li><strong>직장인</strong>: 시간 부족</li>
+<li><strong>남성</strong>: 스타일링 어려움</li>
+<li><strong>중년층</strong>: 트렌드 파악 필요</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 패션 시장: ₩50조</li>
+<li>온라인 패션: ₩20조</li>
+<li>AI 패션: ₩1조</li>
+<li>SOM: ₩100억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>무신사</td>
+<td>브랜드 많음</td>
+<td>AI 기능 약함</td>
+<td>AI 피팅</td>
+</tr>
+<tr>
+<td>지그재그</td>
+<td>가격 비교</td>
+<td>스타일링 없음</td>
+<td>퍼스널 스타일링</td>
+</tr>
+<tr>
+<td>에이블리</td>
+<td>트렌디</td>
+<td>가상 피팅 없음</td>
+<td>가상 피팅</td>
+</tr>
+<tr>
+<td><strong>StyleAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI 전 과정</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>기본 스타일 추천</li>
+<li>쇼핑몰 연동</li>
+<li>옷장 관리</li>
+</ul>
+<h3>Phase 2 (3개월): AI 피팅</h3>
+<ul>
+<li>가상 피팅</li>
+<li>체형 분석</li>
+<li>3D 렌더링</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>트렌드 분석</li>
+<li>전문가 매칭</li>
+<li>AR 기능</li>
+</ul>
+<h2>8. 사용 사례</h2>
+
+<h3>직장인 A</h3>
+<<<CODE<em>BLOCK</em>6>>>
+
+<h3>남성 B</h3>
+<<<CODE<em>BLOCK</em>7>>>
+
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 3회 무료 피팅</li>
+<li><strong>인스타그램</strong>: 스타일링 사례</li>
+<li><strong>유튜버 협업</strong>: 패션 인플루언서</li>
+<li><strong>이벤트</strong>: "AI 스타일링 챌린지"</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>브랜드 제휴</strong>: 쇼핑몰 파트너십</li>
+<li><strong>오프라인</strong>: 팝업 스토어</li>
+<li><strong>커뮤니티</strong>: 스타일 공유</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 가상 피팅 횟수</li>
+<li>스타일 추천 만족도</li>
+<li>구매 전환율 (목표 15%)</li>
+<li>재방문율</li>
+<li>평균 구매 금액</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>피팅 정확도</h3>
+<ul>
+<li>체형 인식 정확도 95%+</li>
+<li>사이즈 추천 정확도 90%+</li>
+<li>지속적 개선</li>
+</ul>
+<h3>스타일링 품질</h3>
+<ul>
+<li>전문 스타일리스트 검증</li>
+<li>사용자 피드백 반영</li>
+<li>A/B 테스트</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>피팅 오차</strong>: 지속적 모델 학습</li>
+<li><strong>처리 속도</strong>: GPU 서버 확장</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>쇼핑몰 의존</strong>: 자체 커머스 고려</li>
+<li><strong>경쟁 심화</strong>: 차별화된 AI 기능</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>초상권</strong>: 사용자 동의</li>
+<li><strong>저작권</strong>: 브랜드 이미지 사용 계약</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Basic 사용자 1,000명</li>
+<li>월간 피팅 30,000회</li>
+<li>제휴 쇼핑몰 50개</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Basic 사용자 10,000명</li>
+<li>Premium 사용자 1,000명</li>
+<li>월간 피팅 300,000회</li>
+<li>Series A 투자 유치 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>StyleAI</strong>는 AI 기술로 패션을 혁신하는 <strong>퍼스널 스타일링 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>AI 가상 피팅</li>
+<li>맞춤형 스타일링</li>
+<li>스마트 쇼핑</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI K-뷰티 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI K-뷰티 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>K-Beauty AI</strong> (케이뷰티 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI로 개인 피부 상태를 분석하고 맞춤형 K-뷰티 제품과 루틴을 추천하며, 가상 메이크업까지 체험할 수 있는 글로벌 뷰티 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>AI 피부 분석</strong>: 사진 한 장으로 피부 타입, 고민, 노화 정도 진단</li>
+<li><strong>K-뷰티 추천</strong>: 1만개 이상 K-뷰티 제품 중 AI가 최적 제품 매칭</li>
+<li><strong>가상 메이크업</strong>: AR로 제품 발색 및 메이크업 효과 미리보기</li>
+<li><strong>글로벌 커머스</strong>: 해외 직구 연동 및 현지화된 제품 정보 제공</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 피부 진단</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 가상 메이크업 + AR 체험</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 글로벌 K-뷰티 커머스</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>피부 분석</strong>: EfficientNet, YOLO (피부 영역 분할)</li>
+<li><strong>제품 추천</strong>: Collaborative Filtering + Content-Based</li>
+<li><strong>AR 메이크업</strong>: MediaPipe Face Mesh, OpenCV</li>
+<li><strong>번역/현지화</strong>: GPT-4, Papago</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: Flutter (iOS/Android)</li>
+<li><strong>DB</strong>: PostgreSQL, Redis</li>
+<li><strong>AR</strong>: ARCore / ARKit</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>채널</th>
+<th>수익원</th>
+<th>비율</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>제품 판매</td>
+<td>커머스 마진</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>광고</td>
+<td>브랜드 노출</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>구독</td>
+<td>프리미엄 분석</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>데이터</td>
+<td>트렌드 리포트</td>
+<td>5%</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예측</h3>
+<ul>
+<li>1년차: MAU 50만, 연 ₩3B</li>
+<li>3년차: MAU 300만, 연 ₩15B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>2030 뷰티 초보자</li>
+<li>K-뷰티 해외 팬</li>
+<li>피부 고민 있는 남성</li>
+<li>뷰티 브랜드</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 뷰티: ₩15조</li>
+<li>글로벌 K-뷰티: $15B</li>
+<li>뷰티 앱: ₩5,000억</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>화해</td>
+<td>성분 분석</td>
+<td>피부 진단 약함</td>
+<td>AI 피부 분석</td>
+</tr>
+<tr>
+<td>올리브영</td>
+<td>오프라인</td>
+<td>추천 정확도</td>
+<td>맞춤 AI</td>
+</tr>
+<tr>
+<td>Sephora</td>
+<td>글로벌</td>
+<td>K-뷰티 부족</td>
+<td>K-뷰티 특화</td>
+</tr>
+<tr>
+<td><strong>K-Beauty AI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI+AR+글로벌</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>AI 피부 분석</li>
+<li>기본 제품 추천</li>
+<li>국내 커머스 연동</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>AR 가상 메이크업</li>
+<li>해외 배송</li>
+<li>커뮤니티</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>피부 변화 추적</li>
+<li>루틴 알림</li>
+<li>브랜드 API</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>브랜드</h3>
+<ul>
+<li>아모레퍼시픽</li>
+<li>LG생활건강</li>
+<li>중소 K-뷰티 브랜드</li>
+</ul>
+<h3>물류</h3>
+<ul>
+<li>CJ대한통운</li>
+<li>DHL</li>
+<li>현지 물류 파트너</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>뷰티 유튜버 협업</li>
+<li>해외 K-뷰티 커뮤니티</li>
+<li>피부 고민 키워드 광고</li>
+<li>박람회 참가</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"내 피부를 아는 AI" 홍보</li>
+<li>AR 메이크업 바이럴</li>
+<li>해외 팬 커뮤니티 운영</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>피부 분석 완료율</li>
+<li>제품 추천 구매 전환율</li>
+<li>AR 체험 공유율</li>
+<li>해외 사용자 비율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>피부 타입 분류: 90%+</li>
+<li>제품 매칭 만족도: 85%+</li>
+<li>AR 렌더링 정확도: 95%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>피부톤 차이</strong>: 다양한 인종 데이터 학습</li>
+<li><strong>AR 성능</strong>: 경량 모델 사용</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>화장품 규제</strong>: 각국 인증 대응</li>
+<li><strong>계절 변동</strong>: 시즌별 제품 전환</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>MAU 50만</li>
+<li>AI 분석 100만회</li>
+<li>50개 브랜드 제휴</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>MAU 300만 (해외 40%)</li>
+<li>AR 체험 500만회/월</li>
+<li>연 매출 ₩15B</li>
+<li>Series B 투자 (₩20B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>K-Beauty AI</strong>는 AI로 개인 피부 상태를 분석하고 맞춤형 K-뷰티 제품과 루틴을 추천하며, 가상 메이크업까지 체험할 수 있는 <strong>글로벌 뷰티 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>정밀 AI 피부 진단 (6가지 지표)</li>
+<li>실시간 AR 가상 메이크업</li>
+<li>글로벌 K-뷰티 커머스 통합</li>
+<li>개인화된 루틴 관리</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, K-뷰트 글로벌 인기와 AI 기술의 결합으로 명확한 시장 니즈를 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 메일 정리 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 메일 정리 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>MailAgent AI</strong> (메일에이전트 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+메일 박스를 AI 에이전트가 자동 감시하여 RAG로 보존하고, 안건 흐름과 연표를 정리하며, 웹메일까지 지원하는 업무 메일 인텔리전스 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>메일 자동 감시</strong>: AI 에이전트가 메일 수신 시 자동 분석 및 RAG 보존</li>
+<li><strong>안건 흐름 정리</strong>: 메일 내용으로 프로젝트 흐름과 연표 자동 생성</li>
+<li><strong>AI 질의응답</strong>: 안건별 상세 내용을 자연어로 질문하고 답변받기</li>
+<li><strong>비공개 저장</strong>: 메일 내용을 서버에 안전하게 취합 및 암호화</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 메일 에이전트 자동 감시</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 안건 흐름 + 연표 + AI 질의</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 웹메일 통합 + 비공개 저장</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>메일 분석</strong>: NLP, Entity Extraction</li>
+<li><strong>RAG</strong>: ChromaDB, Embedding, GPT-4</li>
+<li><strong>연표 생성</strong>: Temporal Analysis</li>
+<li><strong>보안</strong>: AES-256, TEE</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, ChromaDB</li>
+<li><strong>메일 IMAP</strong>: Python IMAP, Gmail API, Naver API</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>1개 메일, 기본 정리</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩14,900/월</td>
+<td>5개 메일, RAG, 질의</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>₩49,900/월</td>
+<td>무제한, 팀, 웹메일</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Pro 3,000명, 연 ₩536M</li>
+<li>3년차: Business 500개사, 연 ₩3B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>직장인 (메일 다량 처리)</li>
+<li>프로젝트 매니저</li>
+<li>중소기업 임원</li>
+<li>프리랜서</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>이메일 관리: ₩2,000억</li>
+<li>업무 생산성: ₩5조</li>
+<li>기업용 SaaS: ₩10조</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Superhuman</td>
+<td>속도</td>
+<td>AI 정리 부족</td>
+<td>RAG 기반</td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>스마트함</td>
+<td>연표 없음</td>
+<td>프로젝트 연표</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>범용</td>
+<td>메일 통합 없음</td>
+<td>메일 에이전트</td>
+</tr>
+<tr>
+<td><strong>MailAgent</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>에이전트+RAG+연표</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>Gmail 연동 및 분석</li>
+<li>기본 안건 정리</li>
+<li>RAG 보존</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>웹메일 통합</li>
+<li>연표 생성</li>
+<li>AI 질의응답</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>팀 기능</li>
+<li>보안 강화</li>
+<li>API 제공</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>메일</h3>
+<ul>
+<li>Google Workspace</li>
+<li>Microsoft 365</li>
+<li>네이버 웍스</li>
+</ul>
+<h3>보안</h3>
+<ul>
+<li>보안 인증 기관</li>
+<li>암호화 솔루션</li>
+<li>컴플라이언스 컨설팅</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>직장인 커뮤니티</li>
+<li>프로젝트 매니저 포럼</li>
+<li>스타트업 네트워크</li>
+<li>업무 생산성 유튜버</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"메일 100통을 5분에 정리" 홍보</li>
+<li>워라밸 캠페인</li>
+<li>무료 체험 캠페인</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>연동 메일 수</li>
+<li>정리된 안건 수</li>
+<li>AI 질의응답 수</li>
+<li>Pro 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>메일 분류 정확도: 92%+</li>
+<li>안건 추출: 88%+</li>
+<li>질의응답: 85%+</li>
+<li>연표 정확도: 90%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>메일 동기화 오류</strong>: 재시도 로직</li>
+<li><strong>개인정보 유출</strong>: 암호화 및 최소 수집</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>보안 우려</strong>: 투명한 보안 정책</li>
+<li><strong>기업 반발</strong>: 온프레미스 옵션</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 3,000명</li>
+<li>50만 메일/일 처리</li>
+<li>3개 메일 플랫폼 연동</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Business 500개사</li>
+<li>500만 메일/일 처리</li>
+<li>연 매출 ₩3B</li>
+<li>Series B 투자 (₩10B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>MailAgent AI</strong>는 메일 박스를 AI 에이전트가 자동 감시하여 RAG로 보존하고, 안건 흐름과 연표를 정리하며, 웹메일까지 지원하는 <strong>업무 메일 인텔리전스 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>AI 에이전트 실시간 메일 감시 및 자동 분류</li>
+<li>RAG 기반 메일 내용 보존 및 질의응답</li>
+<li>프로젝트별 안건 흐름과 연표 자동 생성</li>
+<li>다중 웹메일 통합 및 비공개 암호화 저장</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 메일 폭탄에서 벗어나는 업무 생산성 혁명입니다.</p>
+</div>
+</body>
+</html>

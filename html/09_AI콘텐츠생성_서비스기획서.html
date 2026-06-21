@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 콘텐츠 생성 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 콘텐츠 생성 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>ContentForge AI</strong> (콘텐츠포지 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+마케터와 크리에이터를 위한 AI 기반 멀티 포맷 콘텐츠 자동 생성 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>원클릭 생성</strong>: 주제만 입력하면 블로그, SNS, 영상 스크립트 자동 생성</li>
+<li><strong>멀티 포맷</strong>: 하나의 콘텐츠를 다양한 채널용으로 변환</li>
+<li><strong>SEO 최적화</strong>: 키워드 분석 및 검색 엔진 최적화 자동 적용</li>
+<li><strong>브랜드 톤앤매너</strong>: 기업별 맞춤 스타일 학습</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 콘텐츠 타입별 생성</h3>
+
+<strong>블로그 포스트</strong>:
+<<<CODE<em>BLOCK</em>0>>>
+
+<strong>SNS 포스트</strong>:
+<ul>
+<li>Instagram: 해시태그 포함 캡션</li>
+<li>LinkedIn: 전문적인 톤</li>
+<li>Twitter/X: 280자 제한</li>
+<li>Facebook: 참여 유도 문구</li>
+</ul>
+<strong>영상 스크립트</strong>:
+<ul>
+<li>YouTube 쇼츠 (60초)</li>
+<li>제품 소개 영상</li>
+<li>교육 콘텐츠</li>
+<li>타임라인 포함</li>
+</ul>
+<h3>2.2 콘텐츠 리퍼포징 (Repurposing)</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 SEO 최적화 기능</h3>
+<ul>
+<li>키워드 리서치 (검색량, 경쟁도)</li>
+<li>제목 태그 최적화</li>
+<li>메타 설명 자동 생성</li>
+<li>내부 링크 제안</li>
+<li>가독성 점수</li>
+<li>콘텐츠 길이 권장</li>
+</ul>
+<h3>2.4 브랜드 보이스 학습</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.5 콘텐츠 캘린더</h3>
+<ul>
+<li>월간 콘텐츠 계획</li>
+<li>자동 발행 예약</li>
+<li>성과 추적</li>
+<li>트렌드 알림</li>
+</ul>
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>생성 엔진</strong>: GPT-4, Claude</li>
+<li><strong>SEO 분석</strong>: 자체 알고리즘 + Google Search Console API</li>
+<li><strong>이미지 생성</strong>: DALL-E 3, Midjourney API</li>
+<li><strong>번역</strong>: DeepL API</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: Next.js + React</li>
+<li><strong>데이터베이스</strong>: PostgreSQL + Redis</li>
+<li><strong>큐</strong>: Celery + RabbitMQ</li>
+</ul>
+<h3>처리 플로우</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Starter</td>
+<td>₩29,000/월</td>
+<td>월 20개 콘텐츠, 기본 포맷</td>
+</tr>
+<tr>
+<td>Professional</td>
+<td>₩99,000/월</td>
+<td>월 100개, 모든 포맷, SEO 분석</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>₩299,000/월</td>
+<td>무제한, 팀 협업, 브랜드 보이스</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>별도 협의</td>
+<td>맞춤형, API, 전담 지원</td>
+</tr>
+</tbody>
+</table>
+<h3>추가 수익원</h3>
+<ul>
+<li>이미지 생성: 건당 ₩1,000</li>
+<li>프리미엄 템플릿: 개당 ₩10,000</li>
+<li>컨설팅 서비스: 시간당 ₩200,000</li>
+</ul>
+<h3>수익 예측 (3년)</h3>
+<ul>
+<li>1년차: Professional 200명, Business 20팀, 연 매출 ₩300M</li>
+<li>3년차: Professional 2,000명, Business 200팀, 연 매출 ₩3B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li><strong>마케터</strong>: 콘텐츠 제작 업무 자동화</li>
+<li><strong>1인 크리에이터</strong>: 생산성 향상</li>
+<li><strong>스타트업</strong>: 마케팅 리소스 부족</li>
+<li><strong>에이전시</strong>: 클라이언트 콘텐츠 대량 생산</li>
+<li><strong>이커머스</strong>: 상품 설명, 블로그 운영</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>글로벌 콘텐츠 마케팅 시장: $400B</li>
+<li>국내 디지털 마케팅 시장: ₩10조</li>
+<li>AI 콘텐츠 생성 도구: ₩1조</li>
+<li>SOM: ₩100억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Jasper</td>
+<td>글로벌 1위</td>
+<td>비쌈, 한국어 약함</td>
+<td>가격, 현지화</td>
+</tr>
+<tr>
+<td>Copy.ai</td>
+<td>다양한 템플릿</td>
+<td>SEO 기능 약함</td>
+<td>SEO 통합</td>
+</tr>
+<tr>
+<td>Writesonic</td>
+<td>가성비</td>
+<td>품질 편차</td>
+<td>품질 일관성</td>
+</tr>
+<tr>
+<td><strong>ContentForge AI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>리퍼포징 + SEO</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (2개월): MVP</h3>
+<ul>
+<li>블로그 포스트 생성</li>
+<li>3개 SNS 포맷 (Instagram, LinkedIn, Twitter)</li>
+<li>기본 SEO 분석</li>
+</ul>
+<h3>Phase 2 (2개월): 고도화</h3>
+<ul>
+<li>영상 스크립트</li>
+<li>콘텐츠 리퍼포징</li>
+<li>브랜드 보이스 학습</li>
+<li>콘텐츠 캘린더</li>
+</ul>
+<h3>Phase 3 (2개월): 엔터프라이즈</h3>
+<ul>
+<li>팀 협업 기능</li>
+<li>API 제공</li>
+<li>고급 SEO 분석</li>
+<li>이미지 생성 통합</li>
+</ul>
+<h2>8. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li><strong>무료 체험</strong>: 10개 콘텐츠 무료 생성</li>
+<li><strong>콘텐츠 마케팅</strong>: "AI로 콘텐츠 10배 빠르게"</li>
+<li><strong>LinkedIn 광고</strong>: 마케터 타겟</li>
+<li><strong>유튜브 튜토리얼</strong>: 사용법 가이드</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li><strong>파트너십</strong>: 마케팅 에이전시 제휴</li>
+<li><strong>커뮤니티</strong>: 크리에이터 네트워크</li>
+<li><strong>케이스 스터디</strong>: 성공 사례 공유</li>
+</ul>
+<h2>9. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 생성 콘텐츠 수</li>
+<li>사용자당 평균 생성 건수</li>
+<li>Free to Paid 전환율 (목표 15%)</li>
+<li>콘텐츠 품질 점수 (사용자 평가)</li>
+<li>재구매율</li>
+</ul>
+<h2>10. 품질 보증</h2>
+
+<h3>AI 품질 관리</h3>
+<ul>
+<li>사실 확인 (Fact-checking)</li>
+<li>표절 검사</li>
+<li>문법 및 맞춤법 검사</li>
+<li>브랜드 가이드라인 준수</li>
+</ul>
+<h3>사용자 피드백</h3>
+<ul>
+<li>콘텐츠별 평가 (1-5점)</li>
+<li>수정 제안 기능</li>
+<li>A/B 테스트</li>
+</ul>
+<h2>11. 리스크 및 대응</h2>
+
+<h3>기술적 리스크</h3>
+<ul>
+<li><strong>AI 환각</strong>: 사실 확인 레이어 추가</li>
+<li><strong>API 비용</strong>: 효율적 캐싱, 자체 모델 개발</li>
+</ul>
+<h3>법적 리스크</h3>
+<ul>
+<li><strong>저작권</strong>: AI 생성 콘텐츠 명시, 사용자 책임 명확화</li>
+<li><strong>표절</strong>: 유사도 검사 도구 통합</li>
+</ul>
+<h3>비즈니스 리스크</h3>
+<ul>
+<li><strong>대기업 경쟁</strong>: 틈새 시장 특화 (한국어, SEO)</li>
+<li><strong>품질 이슈</strong>: 지속적 모델 개선, 인간 검수 옵션</li>
+</ul>
+<h2>12. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Professional 사용자 200명</li>
+<li>월간 생성 콘텐츠 20,000개</li>
+<li>주요 마케팅 에이전시 3곳 파트너십</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Professional 사용자 2,000명</li>
+<li>Business 고객 200팀</li>
+<li>월간 생성 콘텐츠 200,000개</li>
+<li>Series A 투자 유치 (₩3B)</li>
+</ul>
+<h2>13. 결론</h2>
+
+<p><strong>ContentForge AI</strong>는 마케터와 크리에이터의 생산성을 10배 향상시키는 <strong>AI 콘텐츠 생성 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>멀티 포맷 리퍼포징</li>
+<li>SEO 통합 분석</li>
+<li>브랜드 보이스 학습</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 2개월 내 MVP 출시, 명확한 시장 수요와 빠른 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

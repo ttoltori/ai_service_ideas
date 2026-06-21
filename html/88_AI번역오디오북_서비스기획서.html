@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 번역 오디오북 채널 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 번역 오디오북 채널 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>AudioBridge AI</strong> (오디오브릿지 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+다른 언어로 된 오디오북을 AI가 번역하고, 배경음악과 영상을 추가하여 완전히 새로운 콘텐츠로 재창조하는 AI 번역 오디오북 제작 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>AI 오디오북 번역</strong>: 외국어 오디오북을 AI가 자연스러운 한국어로 번역</li>
+<li><strong>콘텐츠 재창조</strong>: 번역된 대본에 AI 배경음악과 영상을 결합</li>
+<li><strong>자동화 제작</strong>: 녹음부터 편집까지 AI가 자동으로 완성</li>
+<li><strong>새로운 수익 창출</strong>: 기존 콘텐츠를 한국어로 재탄생시켜 새 시장 개척</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 AI 번역 + 대본 생성</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 AI 음성 + 배경음악 + 영상</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 채널 운영 + 보내기</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>STT</strong>: Whisper API</li>
+<li><strong>번역</strong>: GPT-4, DeepL API</li>
+<li><strong>TTS</strong>: Azure TTS, Google TTS, ElevenLabs</li>
+<li><strong>음악 생성</strong>: MusicGen, Suno API</li>
+<li><strong>영상</strong>: Stable Video Diffusion, MoviePy</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, MongoDB</li>
+<li><strong>스토리지</strong>: AWS S3</li>
+<li><strong>비디오</strong>: FFmpeg</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>1권/월, 기본 음성</td>
+</tr>
+<tr>
+<td>Creator</td>
+<td>₩29,900/월</td>
+<td>10권, 고급 음성, 음악</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩79,900/월</td>
+<td>무제한, 4K, API</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Creator 2,000명, 연 ₩717M</li>
+<li>3년차: Pro 500명, 연 ₩2B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>오디오북 크리에이터</li>
+<li>지식 콘텐츠 채널 운영자</li>
+</ol>3번역 출판사
+<ol>
+<li>유튜버/Podcaster</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>오디오북: ₩5,000억</li>
+<li>콘텐츠 번역: ₩2,000억</li>
+<li>AI TTS: ₩1,000억</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Audible</td>
+<td>브랜드</td>
+<td>번역 콘텐츠 부족</td>
+<td>AI 제작</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>유통</td>
+<td>제작 도구 없음</td>
+<td>통합 제작</td>
+</tr>
+<tr>
+<td>ElevenLabs</td>
+<td>TTS</td>
+<td>번역 없음</td>
+<td>번역+음성+영상</td>
+</tr>
+<tr>
+<td><strong>AudioBridge</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>번역+음성+음악+영상</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>STT + 번역 + TTS</li>
+<li>기본 음성 합성</li>
+<li>단일 플랫폼 업로드</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>배경음악 생성</li>
+<li>영상 자동 생성</li>
+<li>다중 플랫폼</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>실시간 스트리밍</li>
+<li>API 제공</li>
+<li>유료 멤버십</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>콘텐츠</h3>
+<ul>
+<li>번역 출판사</li>
+<li>원작자/에이전시</li>
+<li>오디오북 플랫폼</li>
+</ul>
+<h3>기술</h3>
+<ul>
+<li>TTS 제공사</li>
+<li>음악 생성 AI</li>
+<li>클라우드 GPU</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>오디오북 커뮤니티</li>
+<li>유튜브 지식 채널</li>
+<li>팟캐스트 네트워크</li>
+<li>번역가 단체</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"영어 책, 한국어로</li>
+</ul>   AI가 읽어드립니다" 홍보
+<ul>
+<li>베스트셀러 번역 콘텐츠</li>
+</ul>   바이럴
+<ul>
+<li>크리에이터 협업</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>번역 완료 권수</li>
+<li>생성된 콘텐츠 시간</li>
+<li>채널 구독자 수</li>
+<li>Creator 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>STT 정확도: 95%+</li>
+<li>번역 품질: 90%+</li>
+<li>TTS 자연스러움: 4.5/5</li>
+<li>음악 적절성: 85%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>저작권</strong>: 원작자 동의</li>
+<li><strong>번역 오류</strong>: 전문가 검수</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>원작자 반발</strong>: 정당한 라이선스</li>
+<li><strong>음질</strong>: 고급 TTS 사용</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Creator 2,000명</li>
+<li>500권 번역 완료</li>
+<li>총 2,000시간 콘텐츠</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Pro 500명</li>
+<li>5,000권 번역 완료</li>
+<li>연 매출 ₩2B</li>
+<li>Series A 투자 (₩5B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>AudioBridge AI</strong>는 다른 언어로 된 오디오북을 AI가 번역하고, 배경음악과 영상을 추가하여 완전히 새로운 콘텐츠로 재창조하는 <strong>AI 번역 오디오북 제작 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>외국어 오디오북 AI 자동 번역 및 대본화</li>
+<li>번역된 콘텐츠에 AI 음성, 배경음악, 영상 자동 결합</li>
+<li>녹음부터 편집까지 AI가 자동으로 완성</li>
+<li>다중 플랫폼 자동 업로드 및 운영</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 언어의 장벽을 허물고 지식 콘텐츠를 새롭게 재창조하는 AI 번역 오디오북 플랫폼입니다.</p>
+</div>
+</body>
+</html>

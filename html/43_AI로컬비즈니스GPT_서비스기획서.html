@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 로컬 비즈니스 GPT - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 로컬 비즈니스 GPT - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>BizLocal AI</strong> (비즈로컬 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+로컬 소상공인을 위한 AI 컨설팅 비서 - 사업장 특화 학습된 GPT</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>로컬 특화</strong>: 지역 상권, 업종별 맞춤 컨설팅</li>
+<li><strong>실무 중심</strong>: 세무, 노무, 마케팅, 인테리어 실전 조언</li>
+<li><strong>24시간 대응</strong>: 사장님의 AI 비서</li>
+<li><strong>비용 절감</strong>: 전문가 컨설팅 대비 90% 저렴</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 업종별 AI 컨설팅</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 세무/노무 AI 조수</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 마케팅 AI 생성</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 상권/경쟁 분석</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>LLM</strong>: GPT-4, Claude (RAG + Fine-tuning)</li>
+<li><strong>상권 데이터</strong>: 공공데이터, KT 빅데이터</li>
+<li><strong>마케팅 생성</strong>: Stable Diffusion, DALL-E</li>
+<li><strong>OCR</strong>: 문서 자동 인식</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, MongoDB</li>
+<li><strong>모바일</strong>: React Native</li>
+</ul>
+<h3>학습 데이터</h3>
+<ul>
+<li>세무사 매뉴얼 500권</li>
+<li>노무사 상담 사례 10,000건</li>
+<li>상권 분석 리포트 2,000개</li>
+<li>업종별 마케팅 사례 5,000개</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>₩29,900/월</td>
+<td>세무/노무 기본</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩59,900/월</td>
+<td>마케팅 + 상권 분석</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>₩99,900/월</td>
+<td>1:1 전문가 연결</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예측</h3>
+<ul>
+<li>1년차: Pro 2,000명, 연 ₩1.4B</li>
+<li>3년차: Premium 1,000명, 연 ₩2.8B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>소상공인 (300만 명)</li>
+<li>프랜차이즈 점주</li>
+<li>자영업자 (1인 사업자)</li>
+<li>창업 준비자</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>소상공인: 550만 명</li>
+<li>세무 컨설팅: ₩2조</li>
+<li>상권 분석: ₩500억</li>
+<li>SOM: ₩100억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>세무사</td>
+<td>전문성</td>
+<td>비쌈</td>
+<td>AI + 저렴</td>
+</tr>
+<tr>
+<td>배달의민족</td>
+<td>배달</td>
+<td>컨설팅 없음</td>
+<td>종합 컨설팅</td>
+</tr>
+<tr>
+<td>상권분석툴</td>
+<td>데이터</td>
+<td>소통 없음</td>
+<td>AI 대화</td>
+</tr>
+<tr>
+<td><strong>BizLocal</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI 비서형</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>세무/노무 Q&A</li>
+<li>기본 상권 정보</li>
+<li>마케팅 글 생성</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>실시간 매출 분석</li>
+<li>경쟁사 모니터링</li>
+<li>전문가 연결</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>POS 연동</li>
+<li>재고 관리 AI</li>
+<li>직원 스케줄링</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>공공</h3>
+<ul>
+<li>소상공인시장진흥공단</li>
+<li>지자체 상권팀</li>
+<li>세무서</li>
+</ul>
+<h3>민간</h3>
+<ul>
+<li>배달앱 (배민, 쿠팡이츠)</li>
+<li>PG사 (카카오페이)</li>
+<li>POS 업체</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>소상공인시장진흥공단 협력</li>
+<li>창업 박람회</li>
+<li>배달앱 가맹점 대상</li>
+<li>지자체 사업 연계</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>성공 사례 공유 (매출 상승)</li>
+<li>추천 프로그램</li>
+<li>업종별 커뮤니티</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>월간 활성 사업장 수</li>
+<li>AI 조회 횟수</li>
+<li>매출 개선률 (사용 후)</li>
+<li>전문가 연결 건수</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>세무 답변 정확도: 95%+</li>
+<li>상권 분석 신뢰도: 85%+</li>
+<li>마케팅 생성 만족도: 4.0/5+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>법률 책임</strong>: "참고용" 명시</li>
+<li><strong>할루시네이션</strong>: 전문가 검증 시스템</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>가격 민감도</strong>: 체험판 제공</li>
+<li><strong>경쟁</strong>: 전문가 네트워크</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 2,000명</li>
+<li>10개 업종 커버</li>
+<li>지역 5개 도시</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>전국 소상공인 1% 도달</li>
+<li>Premium 1,000명</li>
+<li>전문가 네트워크 500명</li>
+<li>Series B 투자 (₩10B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>BizLocal AI</strong>는 로컬 소상공인을 위한 <strong>AI 비서형 컨설팅 서비스</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>업종/지역 특화 AI 학습</li>
+<li>세무, 노무, 마케팅 원스톱</li>
+<li>실전 중심의 실행 가능한 조언</li>
+<li>기존 컨설팅 대비 90% 저렴</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 니즈와 사업성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

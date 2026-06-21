@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 암묵지 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 암묵지 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>TacitKnowledge AI</strong> (태싯나우리지 AI)</p>
+
+<p><h3>한 줄 소개</h3>
+도메인별 암묵지(경험과 노하우)를 AI가 구조화하여 질문하면 전문가 수준의 답변을 제공하고, 조직의 소중한 암묵지를 공유하는 AI 지식 관리 플랫폼</p>
+
+<h3>핵심 가值 제안</h3>
+<ul>
+<li><strong>도메인별 암묵지 구조화</strong>: 특정 분야의 경험과 노하우를 AI가 체계적으로 정리</li>
+<li><strong>AI 전문가 답변</strong>: 암묵지 기반으로 사용자 질문에 전문가 수준 답변 제공</li>
+<li><strong>조직 지식 공유</strong>: 퇴직자의 노하우를 AI가 보존하여 신입사원 교육에 활용</li>
+<li><strong>지식 축적</strong>: 개인의 경험이 조직의 자산으로 축적되도록 AI가 중재</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 도메인별 암묵지 등록 + AI 구조화</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 AI 전문가 질의응답</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 조직 지식 보존 + 신입 교육</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>암묵지 추출</strong>: GPT-4, 인터뷰 파이프라인</li>
+<li><strong>구조화</strong>: Knowledge Graph, NLP</li>
+<li><strong>질의응답</strong>: RAG, Embedding, GPT-4</li>
+<li><strong>추천</strong>: Collaborative Filtering</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React + TypeScript</li>
+<li><strong>DB</strong>: PostgreSQL, Neo4j, ChromaDB</li>
+<li><strong>검색</strong>: Elasticsearch</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>무료</td>
+<td>개인, 10건</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>₩49,900/월</td>
+<td>10명, 무제한</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>₩299,900/월</td>
+<td>무제한, API</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예츩</h3>
+<ul>
+<li>1년차: Team 200개사, 연 ₩120M</li>
+<li>3년차: Enterprise 100개사, 연 ₩1.8B</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>제조업체</li>
+<li>전문 서비스업</li>
+<li>대기업 지식관리팀</li>
+<li>중소기업</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>지식관리: ₩3조</li>
+<li>HR Tech: ₩2조</li>
+<li>교육: ₩10조</li>
+<li>SOM: ₩500억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Notion</td>
+<td>문서</td>
+<td>암묵지 구조화 없음</td>
+<td>AI 구조화</td>
+</tr>
+<tr>
+<td>Confluence</td>
+<td>위키</td>
+<td>검색 한계</td>
+<td>질의응답</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>범용</td>
+<td>도메인 지식 없음</td>
+<td>도메인 특화</td>
+</tr>
+<tr>
+<td><strong>TacitKnowledge</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>암묵지+AI+보존</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>암묵지 등록 및 구조화</li>
+<li>기본 질의응답</li>
+<li>개인 지식 관리</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>팀/조직 기능</li>
+<li>신입 교육 코스</li>
+<li>퇴직자 보존</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>API 제공</li>
+<li>다양한 도메인</li>
+<li>AI 멘토 매칭</li>
+</ul>
+<h2>8. 파트넸십</h2>
+
+<h3>기업</h3>
+<ul>
+<li>대기업 HR</li>
+<li>중소기업 협회</li>
+<li>제조업 협회</li>
+</ul>
+<h3>교육</h3>
+<ul>
+<li>직업훈련원</li>
+<li>대학</li>
+<li>자격증 기관</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>제조업 커뮤니티</li>
+<li>HR 매니저 포럼</li>
+<li>퇴직자 네트워크</li>
+<li>지식관리 컨설팅</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>"20년 경험, 2분에</li>
+</ul>   공유" 홍보
+<ul>
+<li>무료 워크숍</li>
+<li>기업 제휴</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>등록 암묵지 수</li>
+<li>질의응답 정확도</li>
+<li>신입 교육 시간 단축</li>
+<li>팀 전환율</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>AI 정확도</h3>
+<ul>
+<li>암묵지 추출: 85%+</li>
+<li>구조화 품질: 88%+</li>
+<li>답변 적절성: 90%+</li>
+<li>교육 효과: 80%+</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>암묵지 왜곡</strong>: 전문가 검수</li>
+<li><strong>개인정보</strong>: 익명화 옵션</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>참여 저조</strong>: 보상 체계</li>
+<li><strong>품질</strong>: 피드백 루프</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Team 200개사</li>
+<li>5,000건 암묵지 등록</li>
+<li>10개 도메인 커버</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Enterprise 100개사</li>
+<li>50,000건 암묵지 등록</li>
+<li>연 매출 ₩1.8B</li>
+<li>Series B 투자 (₩10B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>TacitKnowledge AI</strong>는 도메인별 암묵지를 AI가 구조화하여 질문하면 전문가 수준의 답변을 제공하고, 조직의 소중한 암묵지를 공유하는 <strong>AI 지식 관리 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>특정 분야의 경험과 노하우를 AI가 체계적으로 구조화</li>
+<li>암묵지 기반으로 사용자 질문에 전문가 수준 답변 제공</li>
+<li>퇴직자의 노하우를 AI가 보존하여 신입사원 교육에 활용</li>
+<li>개인의 경험이 조직의 자산으로 축적되도록 AI가 중재</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 조직의 소중한 암묵지를 AI로 구조화하고 공유하는 혁신 플랫폼입니다.</p>
+</div>
+</body>
+</html>

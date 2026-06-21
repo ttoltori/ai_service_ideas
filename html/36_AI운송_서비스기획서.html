@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 운송 - 서비스 기획서</title>
+<style>
+/* 기본 리셋 및 폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #2d3748;
+  --text-light: #718096;
+  --border: #e2e8f0;
+  --primary: #3182ce;
+  --primary-light: #63b3ed;
+  --accent: #805ad5;
+  --code-bg: #1a202c;
+  --blockquote-bg: #edf2f7;
+  --table-header: #edf2f7;
+  --table-stripe: #f7fafc;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+p {
+  margin: 0 0 16px 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 40px 0;
+}
+blockquote {
+  background: var(--blockquote-bg);
+  border-left: 5px solid var(--primary-light);
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--text-light);
+}
+ul, ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+tr:hover {
+  background: #ebf8ff;
+}
+code {
+  background: #edf2f7;
+  color: #c53030;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+  font-size: 0.9em;
+}
+pre.code-block {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+pre.code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+strong {
+  color: var(--text);
+}
+h1 + p em {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  background: var(--blockquote-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--accent);
+}
+@media (max-width: 640px) {
+  .container { padding: 20px 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.3rem; }
+  body { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI 운송 - 서비스 기획서</h1>
+
+<h2>1. 서비스 개요</h2>
+
+<p><h3>서비스 명</h3>
+<strong>TransAI</strong> (트랜스AI)</p>
+
+<p><h3>한 줄 소개</h3>
+AI 기반 화물 운송 최적화 및 매칭 플랫폼</p>
+
+<h3>핵심 가치 제안</h3>
+<ul>
+<li><strong>경로 최적화</strong>: AI 기반 최적 경로 산출</li>
+<li><strong>화물 매칭</strong>: 실시간 화물-차량 매칭</li>
+<li><strong>운행 분석</strong>: 운전 습관 분석 및 개선</li>
+<li><strong>비용 절감</strong>: 유류비 20% 절감</li>
+</ul>
+<h2>2. 핵심 기능</h2>
+
+<h3>2.1 경로 최적화</h3>
+<<<CODE<em>BLOCK</em>0>>>
+
+<h3>2.2 화물 매칭</h3>
+<<<CODE<em>BLOCK</em>1>>>
+
+<h3>2.3 운행 분석</h3>
+<<<CODE<em>BLOCK</em>2>>>
+
+<h3>2.4 차량 관리</h3>
+<<<CODE<em>BLOCK</em>3>>>
+
+<h2>3. 기술 아키텍처</h2>
+
+<h3>AI/ML 스택</h3>
+<ul>
+<li><strong>경로 최적화</strong>: Dijkstra, A* + 실시간 교통</li>
+<li><strong>매칭</strong>: Recommendation, Graph Neural Network</li>
+<li><strong>분석</strong>: Regression, Clustering</li>
+</ul>
+<h3>개발 스택</h3>
+<ul>
+<li><strong>백엔드</strong>: Python + FastAPI</li>
+<li><strong>프론트엔드</strong>: React Native, React</li>
+<li><strong>지도</strong>: Kakao Map, T-Map API</li>
+<li><strong>데이터</strong>: PostgreSQL, Redis</li>
+</ul>
+<h2>4. 비즈니스 모델</h2>
+
+<h3>수익 구조</h3>
+<table>
+<thead><tr>
+<th>플랜</th>
+<th>가격</th>
+<th>기능</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>₩30,000/월</td>
+<td>경로 최적화</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>₩100,000/월</td>
+<td>매칭, 분석</td>
+</tr>
+<tr>
+<td>Fleet</td>
+<td>₩500,000/월</td>
+<td>차량 관리, 다중</td>
+</tr>
+</tbody>
+</table>
+<h3>수익 예측</h3>
+<ul>
+<li>1년차: Pro 100개, 연 ₩120M</li>
+<li>3년차: Fleet 50개, 연 ₩300M</li>
+</ul>
+<h2>5. 타겟 시장</h2>
+
+<h3>주요 고객</h3>
+<ol>
+<li>화물 운송 기사</li>
+<li>중소 운송업체</li>
+<li>물류 기업</li>
+<li>제조사 물류팀</li>
+</ol>
+<h3>시장 규모</h3>
+<ul>
+<li>국내 화물 시장: ₩30조</li>
+<li>디지털 물류: ₩1조</li>
+<li>AI 운송: ₩300억</li>
+<li>SOM: ₩30억 (3년 내)</li>
+</ul>
+<h2>6. 경쟁 분석</h2>
+
+<table>
+<thead><tr>
+<th>서비스</th>
+<th>강점</th>
+<th>약점</th>
+<th>차별화</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>트럭닥터</td>
+<td>커뮤니티</td>
+<td>AI 약함</td>
+<td>AI 최적화</td>
+</tr>
+<tr>
+<td>카카오T 화물</td>
+<td>브랜드</td>
+<td>수수료</td>
+<td>운행 분석</td>
+</tr>
+<tr>
+<td>원콜</td>
+<td>네트워크</td>
+<td>단순 중개</td>
+<td>통합 관리</td>
+</tr>
+<tr>
+<td><strong>TransAI</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>AI + 운행 분석</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 개발 로드맵</h2>
+
+<h3>Phase 1 (3개월): MVP</h3>
+<ul>
+<li>경로 최적화</li>
+<li>기본 매칭</li>
+<li>운행 기록</li>
+</ul>
+<h3>Phase 2 (3개월): 확장</h3>
+<ul>
+<li>AI 매칭 고도화</li>
+<li>운행 분석</li>
+<li>차량 관리</li>
+</ul>
+<h3>Phase 3 (3개월): 고도화</h3>
+<ul>
+<li>플릿 관리</li>
+<li>TMS 연동</li>
+<li>물류 네트워크</li>
+</ul>
+<h2>8. 파트너십</h2>
+
+<h3>물류 업체</h3>
+<ul>
+<li>화물 터미널</li>
+<li>물류 센터</li>
+<li>항만</li>
+</ul>
+<h3>기관</h3>
+<ul>
+<li>한국도로공사</li>
+<li>교통안전공단</li>
+<li>운송협회</li>
+</ul>
+<h2>9. 마케팅 전략</h2>
+
+<h3>초기 고객 확보</h3>
+<ol>
+<li>휴게소 프로모션</li>
+<li>운전자 커뮤니티</li>
+<li>운송업체 방문</li>
+<li>무료 체험 (1개월)</li>
+</ol>
+<h3>성장 전략</h3>
+<ul>
+<li>절감 성과 공유</li>
+<li>운전자 추천 프로그램</li>
+<li>업계 박람회</li>
+</ul>
+<h2>10. 핵심 지표 (KPI)</h2>
+
+<ul>
+<li>공차률 감소 (%)</li>
+<li>연비 개선률 (%)</li>
+<li>매칭 성공률 (%)</li>
+<li>운전자 만족도</li>
+</ul>
+<h2>11. 품질 보증</h2>
+
+<h3>시스템</h3>
+<ul>
+<li>경로 정확도: 98%</li>
+<li>매칭 정확도: 90%</li>
+<li>응답 시간: <2초</li>
+<li>가용성: 99.9%</li>
+</ul>
+<h2>12. 리스크 및 대응</h2>
+
+<h3>기술적</h3>
+<ul>
+<li><strong>교통 데이터</strong>: 다중 소스</li>
+<li><strong>GPS 오차</strong>: 센서 융합</li>
+</ul>
+<h3>비즈니스</h3>
+<ul>
+<li><strong>가입 확대</strong>: 무료 체험</li>
+<li><strong>경쟁</strong>: AI 차별화</li>
+</ul>
+<h2>13. 성공 시나리오</h2>
+
+<h3>1년 후</h3>
+<ul>
+<li>Pro 사용자 100명</li>
+<li>공차률 30% 감소</li>
+<li>물류업체 계약 10개</li>
+</ul>
+<h3>3년 후</h3>
+<ul>
+<li>Fleet 고객 50개</li>
+<li>국내 중소 운송 표준</li>
+<li>Series A 투자 (₩3B)</li>
+</ul>
+<h2>14. 결론</h2>
+
+<p><strong>TransAI</strong>는 AI로 화물 운송을 혁신하는 <strong>스마트 운송 플랫폼</strong>입니다.</p>
+
+<p><strong>핵심 차별화</strong>:
+<ol>
+<li>AI 경로 최적화</li>
+<li>실시간 화물 매칭</li>
+<li>운행 분석 및 관리</li>
+</ol>
+<strong>즉시 개발 가능</strong>: 3개월 내 MVP 출시, 명확한 시장 수요와 높은 성장 가능성을 보유하고 있습니다.</p>
+</div>
+</body>
+</html>

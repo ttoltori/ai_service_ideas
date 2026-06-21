@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 비즈니스 아이디어</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root {
+  --bg: #f5f7fa;
+  --sidebar-bg: #1a202c;
+  --sidebar-text: #cbd5e0;
+  --sidebar-hover: #2d3748;
+  --sidebar-active: #3182ce;
+  --header-bg: linear-gradient(135deg, #3182ce 0%, #805ad5 100%);
+  --header-text: #fff;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: 'Noto Sans KR', sans-serif;
+  overflow: hidden;
+}
+.header {
+  height: 60px;
+  background: var(--header-bg);
+  color: var(--header-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 10;
+}
+.header::before {
+  content: "⚡";
+  margin-right: 10px;
+  font-size: 1.6rem;
+}
+.main {
+  display: flex;
+  height: calc(100% - 60px);
+}
+.sidebar {
+  width: 320px;
+  min-width: 260px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sidebar-header {
+  padding: 16px 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #a0aec0;
+  border-bottom: 1px solid var(--sidebar-hover);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar-header::before {
+  content: "📋";
+}
+.sidebar-search {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sidebar-hover);
+}
+.sidebar-search input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--sidebar-hover);
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text);
+  font-size: 0.9rem;
+  outline: none;
+}
+.sidebar-search input::placeholder {
+  color: #718096;
+}
+.sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.sidebar-list ul {
+  list-style: none;
+}
+.sidebar-list li a {
+  display: block;
+  padding: 10px 20px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar-list li a:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+}
+.sidebar-list li a.active {
+  background: var(--sidebar-hover);
+  color: #fff;
+  border-left-color: var(--sidebar-active);
+  font-weight: 500;
+}
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.content iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: var(--bg);
+}
+.footer-bar {
+  height: 8px;
+  background: var(--header-bg);
+}
+/* 스크롤바 */
+.sidebar-list::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-list::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+.sidebar-list::-webkit-scrollbar-thumb {
+  background: #4a5568;
+  border-radius: 3px;
+}
+@media (max-width: 768px) {
+  .sidebar { width: 100%; position: absolute; z-index: 5; transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+<div class="header">AI 비즈니스 아이디어</div>
+<div class="main">
+  <nav class="sidebar">
+    <div class="sidebar-header">기획서 목록 (128개)</div>
+    <div class="sidebar-search">
+      <input type="text" id="search" placeholder="서비스명 검색..." onkeyup="filterList()">
+    </div>
+    <div class="sidebar-list">
+      <ul id="list">
+      <li><a href="01_업무메일정리AI_서비스기획서.html" target="content-frame" onclick="setActive(this)">업무 메일 정리 AI - 서비스 기획서</a></li>
+      <li><a href="02_AI별점평가_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 별점 평가 - 서비스 기획서</a></li>
+      <li><a href="03_AI보이스블랙박스앱_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 보이스 블랙박스 앱 - 서비스 기획서</a></li>
+      <li><a href="04_AI상권분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 상권분석 - 서비스 기획서</a></li>
+      <li><a href="05_AI포토북_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 포토북 - 서비스 기획서</a></li>
+      <li><a href="06_AI헬스케어챗봇_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 헬스케어 챗봇 - 서비스 기획서</a></li>
+      <li><a href="07_AI번역툴_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 번역툴 - 서비스 기획서</a></li>
+      <li><a href="08_AI이력서분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 이력서 분석 - 서비스 기획서</a></li>
+      <li><a href="09_AI콘텐츠생성_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 콘텐츠 생성 - 서비스 기획서</a></li>
+      <li><a href="100_AI로컬번역_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 로컬 번역 프로그램 - 서비스 기획서</a></li>
+      <li><a href="101_AI장면영어학습_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 장면 영어 학습 - 서비스 기획서</a></li>
+      <li><a href="102_AI통념데이터_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 통념을 부수는 데이터 - 서비스 기획서</a></li>
+      <li><a href="103_AI해설뉴스_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 해설 뉴스 - 서비스 기획서</a></li>
+      <li><a href="104_AI화면설계툴_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 화면설계 툴 - 서비스 기획서</a></li>
+      <li><a href="105_AI유튜브구독관리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 유튜브 구독 채널 관리 - 서비스 기획서</a></li>
+      <li><a href="106_AI입찰분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 입찰 분석툴 - 서비스 기획서</a></li>
+      <li><a href="107_AI흥신소_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 흥신소 - 서비스 기획서</a></li>
+      <li><a href="108_AI영수증관리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 영수증 관리 - 서비스 기획서</a></li>
+      <li><a href="109_AI일본지자체AX_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 일본 지자체 홈페이지 AX - 서비스 기획서</a></li>
+      <li><a href="10_AI고객응대_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 고객응대 - 서비스 기획서</a></li>
+      <li><a href="110_AI초간단비전AI_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 초간단 초저가 비전 AI - 서비스 기획서</a></li>
+      <li><a href="111_AI크롤링에이전트_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 크롤링 에이전트 - 서비스 기획서</a></li>
+      <li><a href="112_AI회의실어시스턴트_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 회의실 어시스턴트 (로컬 AI 기반) - 서비스 기획서</a></li>
+      <li><a href="113_AI전문직로컬AI_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 전문직용 로컬 AI (Windsurf) - 서비스 기획서</a></li>
+      <li><a href="114_AI사이트어시스트_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 사이트 어시스트 브라우저 - 서비스 기획서</a></li>
+      <li><a href="115_AI인공지능노미_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 인공지능 노미 - 서비스 기획서</a></li>
+      <li><a href="116_AI아이디어발굴_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 1인 개발자 사업 아이디어 자동 발굴 - 서비스 기획서</a></li>
+      <li><a href="117_AI로컬LLM허브_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 로컬 LLM 허브 - 서비스 기획서</a></li>
+      <li><a href="118_AI음성앱어시스트_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 음성 앱 어시스트 - 서비스 기획서</a></li>
+      <li><a href="119_AI학습커리큘럼_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 학습 커리큘럼 & 진도 관리 - 서비스 기획서</a></li>
+      <li><a href="11_AI교육플랫폼_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 교육 플랫폼 - 서비스 기획서</a></li>
+      <li><a href="120_AI별점평가_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 별점 평가 및 요약 - 서비스 기획서</a></li>
+      <li><a href="121_AI프롬프트학습_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 프롬프팅 스킬 학습 (GPT 미션방식) - 서비스 기획서</a></li>
+      <li><a href="122_AI오픈API아이디어_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 오픈 API 기반 앱 아이디어 생성 - 서비스 기획서</a></li>
+      <li><a href="123_AI상권분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 상권분석 서비스 기획서 (StarZone AI)</a></li>
+      <li><a href="124_AI포토북_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 포토북 서비스 기획서 (Memovie AI)</a></li>
+      <li><a href="125_AI보이스블랙박스_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 보이스 블랙박스 앱 서비스 기획서 (VoiceVault AI)</a></li>
+      <li><a href="126_AI뉴스_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 뉴스 서비스 기획서 (GlobalPulse AI)</a></li>
+      <li><a href="127_AI유령작가_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 유령작가 서비스 기획서 (GhostWriter AI)</a></li>
+      <li><a href="128_AI메일정리_서비스기획서.html" target="content-frame" onclick="setActive(this)">(업무) 메일 정리 AI 서비스 기획서 (MailMind AI)</a></li>
+      <li><a href="12_AI법률자문_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 법률 자문 - 서비스 기획서</a></li>
+      <li><a href="13_AI음성합성_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 음성 합성 - 서비스 기획서</a></li>
+      <li><a href="14_AI재무분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 재무 분석 - 서비스 기획서</a></li>
+      <li><a href="15_AI헬스케어_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 헬스케어 - 서비스 기획서</a></li>
+      <li><a href="16_AI인테리어_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 인테리어 - 서비스 기획서</a></li>
+      <li><a href="17_AI채용_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 채용 - 서비스 기획서</a></li>
+      <li><a href="18_AI패션_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 패션 - 서비스 기획서</a></li>
+      <li><a href="19_AI농업_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 농업 - 서비스 기획서</a></li>
+      <li><a href="20_AI심리상담_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 심리상담 - 서비스 기획서</a></li>
+      <li><a href="21_AI법률_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 법률 - 서비스 기획서</a></li>
+      <li><a href="22_AI부동산_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 부동산 - 서비스 기획서</a></li>
+      <li><a href="23_AI음악_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 음악 - 서비스 기획서</a></li>
+      <li><a href="24_AI번역_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 번역 - 서비스 기획서</a></li>
+      <li><a href="25_AI게임_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 게임 - 서비스 기획서</a></li>
+      <li><a href="26_AI보안_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 보안 - 서비스 기획서</a></li>
+      <li><a href="27_AI스포츠_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 스포츠 - 서비스 기획서</a></li>
+      <li><a href="28_AI환경_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 환경 - 서비스 기획서</a></li>
+      <li><a href="29_AI물류_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 물류 - 서비스 기획서</a></li>
+      <li><a href="30_AI여행_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 여행 - 서비스 기획서</a></li>
+      <li><a href="31_AI부동산_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 부동산 - 서비스 기획서</a></li>
+      <li><a href="32_AI농업_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 농업 - 서비스 기획서</a></li>
+      <li><a href="33_AI제조_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 제조 - 서비스 기획서</a></li>
+      <li><a href="34_AI보안_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 보안 - 서비스 기획서</a></li>
+      <li><a href="35_AI에너지_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 에너지 - 서비스 기획서</a></li>
+      <li><a href="36_AI운송_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 운송 - 서비스 기획서</a></li>
+      <li><a href="37_AI건강관리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 건강관리 - 서비스 기획서</a></li>
+      <li><a href="38_AI공공데이터분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 공공데이터 분석 - 서비스 기획서</a></li>
+      <li><a href="39_AI학습커리큘럼_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 학습 커리큘럼 - 서비스 기획서</a></li>
+      <li><a href="40_AI그림백과사전_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 그림 백과사전 - 서비스 기획서</a></li>
+      <li><a href="41_AI뉴스연결고리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 뉴스 연결고리 - 서비스 기획서</a></li>
+      <li><a href="42_AI로컬LLM허브_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 로컬 LLM 허브 - 서비스 기획서</a></li>
+      <li><a href="43_AI로컬비즈니스GPT_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 로컬 비즈니스 GPT - 서비스 기획서</a></li>
+      <li><a href="44_AI메타AI_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 메타 AI (모델 평의회) - 서비스 기획서</a></li>
+      <li><a href="45_AI로컬번역_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 로컬 번역 프로그램 - 서비스 기획서</a></li>
+      <li><a href="46_AI회의실어시스턴트_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 회의실 어시스턴트 - 서비스 기획서</a></li>
+      <li><a href="47_AI비전카메라_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 비전 카메라 - 서비스 기획서</a></li>
+      <li><a href="48_AI뉴스큐레이션_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 뉴스 큐레이션 - 서비스 기획서</a></li>
+      <li><a href="49_AI문학동아리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 문학 동아리 - 서비스 기획서</a></li>
+      <li><a href="50_AI유령작가_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 유령 작가 - 서비스 기획서</a></li>
+      <li><a href="51_AI일타강사_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 일타강사 - 서비스 기획서</a></li>
+      <li><a href="52_AI프롬프트미션학습_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 프롬프트 미션 학습 - 서비스 기획서</a></li>
+      <li><a href="53_AI모든시험모의고사_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 모든 시험 모의고사 - 서비스 기획서</a></li>
+      <li><a href="54_AI무인매장비전_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 무인매장 비전 - 서비스 기획서</a></li>
+      <li><a href="55_AI데이터라벨링_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 데이터 라벨링 - 서비스 기획서</a></li>
+      <li><a href="56_AI번역오디오북_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 번역 오디오북 채널 - 서비스 기획서</a></li>
+      <li><a href="57_AI스마트뷰어_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 스마트 뷰어 - 서비스 기획서</a></li>
+      <li><a href="58_AI공고문서요약_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 공고문서 요약 - 서비스 기획서</a></li>
+      <li><a href="59_AI무한반복질문_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 무한반복 질문 - 서비스 기획서</a></li>
+      <li><a href="60_AIK뷰티_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI K-뷰티 - 서비스 기획서</a></li>
+      <li><a href="61_AILLM한국어학습_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI LLM 한국어 학습 - 서비스 기획서</a></li>
+      <li><a href="62_AI명함관리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 명함 관리 - 서비스 기획서</a></li>
+      <li><a href="63_AIPDF도구_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI PDF 도구 - 서비스 기획서</a></li>
+      <li><a href="64_AI해시스크래퍼_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 해시 스크래퍼 - 서비스 기획서</a></li>
+      <li><a href="65_AI레이더_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 레이더 - 서비스 기획서</a></li>
+      <li><a href="66_AI만화요약_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 만화/콘텐츠 요약 - 서비스 기획서</a></li>
+      <li><a href="67_AI메타AI_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 메타 AI (역할 분담) - 서비스 기획서</a></li>
+      <li><a href="68_AI보이스블랙박스_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 보이스 블랙박스 - 서비스 기획서</a></li>
+      <li><a href="69_AI스크린QR스캐너_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 스크린 QR 코드 스캐너 - 서비스 기획서</a></li>
+      <li><a href="70_AI상권분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 상권 분석 - 서비스 기획서</a></li>
+      <li><a href="71_AI포토북_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 포토북 - 서비스 기획서</a></li>
+      <li><a href="72_AI뉴스_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 뉴스 - 서비스 기획서</a></li>
+      <li><a href="73_AI유령작가_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 유령작가 - 서비스 기획서</a></li>
+      <li><a href="74_AI비전카메라_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 비전 카메라 (구글렌즈 Like) - 서비스 기획서</a></li>
+      <li><a href="75_AI문학동아리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 문학 동아리 - 서비스 기획서</a></li>
+      <li><a href="76_AI성분분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 성분 분석 - 서비스 기획서</a></li>
+      <li><a href="77_AI인터뷰특화_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 인터뷰 특화 - 서비스 기획서</a></li>
+      <li><a href="78_AI일타강사_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 일타강사 - 서비스 기획서</a></li>
+      <li><a href="79_AI성경_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 성경 - 서비스 기획서</a></li>
+      <li><a href="80_AI인벤토리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 인벤토리 - 서비스 기획서</a></li>
+      <li><a href="81_AI메일정리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 메일 정리 - 서비스 기획서</a></li>
+      <li><a href="82_AI그림백과사전_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 그림 백과사전 - 서비스 기획서</a></li>
+      <li><a href="83_AI나와의연결고리_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 나와의 연결고리 - 서비스 기획서</a></li>
+      <li><a href="84_AI데이터라벨링_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 데이터 라벨링 - 서비스 기획서</a></li>
+      <li><a href="85_AI사라져가는일상_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 사라져가는 일상의 아름다운 모습들 - 서비스 기획서</a></li>
+      <li><a href="86_AI시화커뮤니티_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 시화 커뮤니티 - 서비스 기획서</a></li>
+      <li><a href="87_AI무인매장비전_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 무인매장 비전 - 서비스 기획서</a></li>
+      <li><a href="88_AI번역오디오북_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 번역 오디오북 채널 - 서비스 기획서</a></li>
+      <li><a href="89_AI비전영어공부_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 비전 영어공부 - 서비스 기획서</a></li>
+      <li><a href="90_AI팩트체커_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 팩트체커 - 서비스 기획서</a></li>
+      <li><a href="91_AI코믹스영어공부_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 코믹스, 웹툰으로 영어공부 - 서비스 기획서</a></li>
+      <li><a href="92_AI특허해설_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 특허 해설 - 서비스 기획서</a></li>
+      <li><a href="93_AI유튜브요약_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 유튜브 요약 - 서비스 기획서</a></li>
+      <li><a href="94_AI암묵지_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 암묵지 - 서비스 기획서</a></li>
+      <li><a href="95_AI크롤링GPT_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 크롤링 + GPT - 서비스 기획서</a></li>
+      <li><a href="96_AI음성일정_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 음성 일정, 약속, 투두 - 서비스 기획서</a></li>
+      <li><a href="97_AI장소분석_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 장소 분석 - 서비스 기획서</a></li>
+      <li><a href="98_AI토론프레임워크_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 토론 프레임워크 - 서비스 기획서</a></li>
+      <li><a href="99_AI자동문제출제_서비스기획서.html" target="content-frame" onclick="setActive(this)">AI 자동 문제 출제 - 서비스 기획서</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="content">
+    <iframe name="content-frame" src="about:blank"></iframe>
+    <div class="footer-bar"></div>
+  </div>
+</div>
+<script>
+function setActive(el) {
+  document.querySelectorAll('.sidebar-list li a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+function filterList() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('#list li').forEach(li => {
+    const a = li.querySelector('a');
+    li.style.display = a.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+// 첫 항목 자동 선택
+window.onload = function() {
+  const first = document.querySelector('.sidebar-list li a');
+  if (first) { first.click(); }
+};
+</script>
+</body>
+</html>
